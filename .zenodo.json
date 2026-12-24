@@ -1,0 +1,52 @@
+{
+  "title": "EduStage-Bench: Cross-National Educational Trajectories via Survey-Weighted Optimal Transport and Counterfactual Machine Learning",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Open benchmark and three-pillar survey-weighted causal machine learning suite uniting 127,173 respondents across six international public-use microdata waves (IEA TIMSS 2015/2019 Grade 4, OECD PISA 2018/2022 Age 15, and OECD PIAAC Cycle 1/Cycle 2 Ages 16-29) under exact Barnard-Rubin replicate inference, origin-anchored semi-relaxed Sinkhorn Optimal Transport, school-clustered Doubly-Robust Machine Learning, Cluster-Honest Causal Forests, and nonparametric omitted-variable sensitivity bounds.",
+  "creators": [
+    {
+      "name": "Makineni, Tejo Vardhan",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Gajula, Meher",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Rahul, Kandula Gurudeep",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Nagabothu, Abhiram",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Gauravarapu, Sai Krishna Ranjan",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Thyadi, Abhi Sekhar",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Gontu, Harish",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Makineni, Pallavi",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "educational data mining",
+    "counterfactual machine learning",
+    "optimal transport",
+    "double machine learning",
+    "complex survey microdata",
+    "TIMSS",
+    "PISA",
+    "PIAAC",
+    "Croissant"
+  ]
+}

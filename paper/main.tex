@@ -1,0 +1,475 @@
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{balance}
+
+\settopmatter{printacmref=false,printfolios=true,authorsperrow=4}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[KDD '27]{Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining}{August 1--5, 2027}{San Jose, CA, USA}
+\acmYear{2027}
+\emergencystretch=1.6em
+
+\begin{document}
+
+\title[EduStage-Bench: Cross-National Educational Trajectories]{EduStage-Bench: Cross-National Educational Trajectories via Survey-Weighted Optimal Transport and Counterfactual Machine Learning}
+
+\author{Tejo Vardhan Makineni}
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{United States}
+}
+\email{makinenitejovardhan@gmail.com}
+
+\author{Meher Gajula}
+\authornote{Equal contribution (listed in randomized order).}
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{United States}
+}
+\email{gajula.meher@gmail.com}
+
+\author{Kandula Gurudeep Rahul}
+\authornotemark[1]
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{India}
+}
+\email{kgurudeeprahul@gmail.com}
+
+\author{Abhiram Nagabothu}
+\authornotemark[1]
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{India}
+}
+\email{abhi.nagabothu@gmail.com}
+
+\author{Sai Krishna Ranjan Gauravarapu}
+\authornotemark[1]
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{United States}
+}
+\email{gskranjan@gmail.com}
+
+\author{Abhi Sekhar Thyadi}
+\authornotemark[1]
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{India}
+}
+\email{abhisekharthyadi@gmail.com}
+
+\author{Harish Gontu}
+\authornotemark[1]
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{United States}
+}
+\email{harishgontu@gmail.com}
+
+\author{Pallavi Makineni}
+\authornotemark[1]
+\affiliation{%
+  \institution{Independent Researcher}
+  \country{United States}
+}
+\email{makinenipallavi@gmail.com}
+
+\renewcommand{\shortauthors}{Makineni et al.}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10010405.10010489</concept_id>
+       <concept_desc>Applied computing~Education</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010187.10010192</concept_id>
+       <concept_desc>Computing methodologies~Causal reasoning and diagnostics</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10002951.10002952.10003219</concept_id>
+       <concept_desc>Information systems~Data cleaning</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Applied computing~Education}
+\ccsdesc[500]{Computing methodologies~Causal reasoning and diagnostics}
+\ccsdesc[300]{Information systems~Data cleaning}
+
+\begin{abstract}
+Evaluating how national education systems build, equalize, and retain human capital from childhood into young adulthood faces two structural obstacles: family socioeconomic backgrounds differ widely across countries, and international assessments sample disjoint cross-sections rather than tracking the same individuals over time. Existing machine learning studies compound these biases by pre-averaging latent test-score draws (Plausible Values) and discarding school-cluster replicate weights, artificially shrinking error bars and distorting national estimates. We introduce \textsc{EduStage-Bench}, an open benchmark and three-pillar causal machine learning suite covering $127{,}173$ respondents across six waves (two per stage): Primary (IEA TIMSS 2015/2019, Grade 4), Secondary (OECD PISA 2018/2022, Age 15), and Young Adulthood (OECD PIAAC Cycles 1/2, Ages 16--29) in the United States, Japan, South Korea, Germany, and Finland. Our audit shows that pre-averaging Plausible Values understates true replicate standard errors by $1.25\times$ to $2.65\times$ (up to $3.05\times$ in PISA), inflating $5\%$ false-positive rates up to $46\%$. First, origin-anchored Optimal Transport aligns fixed childhood-background distributions across stages, exposing sharp life-course reversals. South Korea leads Grade 4 mathematics ($68.3\text{rd}$ percentile) but drops $23.7$ percentile points by young adulthood ($44.6\text{th}$), whereas late-starting Finland gains $19.2$ points ($59.9\text{th}$), with disadvantaged bottom-quartile Finnish youth ($50.9\text{th}$) surpassing affluent top-quartile US young adults ($46.6\text{th}$). Second, school-clustered Doubly-Robust Machine Learning separates schooling effects from family background in a $5\times 5$ counterfactual policy matrix. Educating US students under Japan's, Finland's, or Germany's system raises adult numeracy by $+0.82$, $+0.64$, and $+0.47$\,SD, whereas South Korea's adolescent edge fades ($+0.14$\,SD). Third, going beyond mean scores, Cluster-Honest Causal Forests and omitted-confounder sensitivity bounds show that these adult gains lift low- and high-income youth alike and survive unobserved tutoring confounders. Across four-dimensional trade-offs in mastery, mobility, study-time efficiency, and workforce outcomes, Japan, Finland, and Germany define the Pareto frontier. Code and Croissant metadata: \url{https://github.com/tejovardhan-makineni/edustage-bench}.
+\end{abstract}
+
+\keywords{Educational Data Mining, Counterfactual Machine Learning, Optimal Transport, Double Machine Learning, Complex Survey Microdata}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Comparative evaluations of national school systems guide curriculum reforms, tracking ages, and public human-capital investments worldwide \cite{hanushek2006does,woessmann2016importance,oecd2023pisa}. Policy debates routinely rank nations using headline cross-sectional averages from a single stage, most prominently OECD's Programme for International Student Assessment (PISA) at age 15. Determining whether an institutional regime genuinely outperforms peers across the educational life course is far harder than comparing raw single-stage averages for three methodological reasons:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{Family Endowment Confounding:} Parental tertiary attainment, childhood home libraries, and household linguistic composition differ sharply across countries; raw leaderboards conflate institutional schooling effectiveness with family socioeconomic endowments \cite{oaxaca1973male,fortin2011decomposition}.
+  \item \textbf{Unmatched Multi-Stage Cross-Sections:} No global panel tracks the same individuals from primary school into adult labor markets. International agencies instead sample disjoint populations at Grade 4 (IEA TIMSS, age $\sim$10) \cite{mullis2020timss}, end of compulsory schooling (OECD PISA, age 15) \cite{oecd2023pisa}, and young adulthood (OECD PIAAC, ages 16--29) \cite{oecd2024piaac}. High adolescent scores driven by exam cramming may decay in adulthood, whereas late-entry comprehensive or dual-vocational systems may compound workplace numeracy after age 15.
+  \item \textbf{Latent Measurement and Replicate Survey Designs:} Large-scale assessments administer rotated booklets inside stratified two-stage school-cluster samples, releasing $M \in \{5, 10\}$ posterior Plausible Values (PVs) and Balanced or Jackknife Repeated Replication (BRR/JRR) weights \cite{mislevy1991randomization,rutkowski2010international}. Averaging PVs prior to training or applying unweighted i.i.d.\ cross-validation suppresses both imputation uncertainty and within-school cluster correlation.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/fig1_ot_trajectories.pdf}
+  \caption{Origin-Anchored Semi-Relaxed Sinkhorn Optimal Transport ($\varepsilon=0.05$, $\tau_{\mathrm{KL}}=0.50$) pseudo-cohort trajectories across Primary (TIMSS 2015 Grade 4), Secondary (PISA 2022 Age 15), and Young Adulthood (PIAAC Cycle 2, Ages 16--29) with Barnard-Rubin 95\% CIs. (a) Overall pooled percentiles: South Korea drops $-23.7 \pm 2.6$\,pp, whereas Finland gains $+19.2 \pm 2.4$\,pp and Germany gains $+14.3 \pm 2.2$\,pp. (b) Bottom-quartile Finnish youth ($Q_1$, solid green, $50.9\text{th}$) surpass top-quartile US young adults ($Q_4$, dotted vermilion, $46.6\text{th}$). (c) Stage-to-stage gain and leakage ($\Delta P_{1\to 2}$, $\Delta P_{2\to 3}$).}
+  \label{fig:ot_trajectories}
+\end{figure*}
+
+Prior cross-national life-course studies aggregate surveys into country-cohort cell means and fit linear regressions \cite{hanushek2006does,gustafsson2016lasting,dammrich2018dynamics,green2016effects,green2024effects}, discarding individual distributions and nonlinear interactions between family disadvantage and school tracking. Meanwhile, tabular ML benchmarks rely heavily on US Census extracts \cite{ding2021retiring,grinsztajn2022tree,hollmann2025accurate} and lack multi-agency complex-survey benchmarks with Plausible Values and replicate weights. We introduce \textsc{EduStage-Bench}, an open-source multi-stage educational microdata benchmark and survey-weighted causal ML suite covering $N = 127{,}173$ harmonized respondents across six waves (TIMSS 2015/2019, PISA 2018/2022, PIAAC Cycle 1/2) in five archetypal regimes: \textbf{United States} (decentralized market model), \textbf{Japan} and \textbf{South Korea} (East Asian standardized high-stakes systems), \textbf{Germany} (early age-10 tracking with dual vocational apprenticeships), and \textbf{Finland} (late-entry Nordic comprehensive equity model). As previewed in Figure~\ref{fig:ot_trajectories}, \textsc{EduStage-Bench} contributes:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{Replicate-Preserving Six-Wave Benchmark (Section~\ref{sec:benchmark}):} Checksum-verified PUF ingestion with zero-dependency SAS/\allowbreak SPSS parsers, Croissant 1.0 metadata, and exact Barnard-Rubin BRR/JRR variance propagation across all six waves, proving that naive PV pre-averaging understates true standard errors by $1.25\times$ to $2.65\times$ (up to $3.05\times$).
+  \item \textbf{Origin-Anchored Semi-Relaxed Sinkhorn OT (Section~\ref{sec:ot}):} Survey-weighted batch-BLAS Sinkhorn couplings over invariant childhood-origin micro-strata that hold Grade 4 origin marginals fixed across waves, validated across five-year birth cohorts and literacy/science domains.
+  \item \textbf{Shared-Support Doubly-Robust Policy Transport (Section~\ref{sec:dml}):} School-clustered 5-fold cross-fitting with an all-PV simplex-stacked learner (\textsc{EduStage-Ensemble}) to estimate $5\times 5$ counterfactual matrices $\hat{\mu}_{c \to c'}$, exact endowment standard errors, overlap-trimmed contrasts, and controlled structural school-lever attributions.
+  \item \textbf{Honest Causal Forests, Nonparametric OVB Bounds, and 4D Pareto Ranking (Sections~\ref{sec:pareto}--\ref{sec:experiments}):} Origin-threshold SES heterogeneity curves, a de-duplicated 4D Pareto frontier with replicate frontier probabilities, and nonparametric DML Riesz-representer sensitivity bounds \cite{chernozhukov2024long} separating durable adult institutional gains in Japan, Finland, and Germany from shadow-tutoring-sensitive adolescent scores in South Korea.
+\end{itemize}
+
+\section{Related Work and Benchmark Gap}
+\label{sec:related}
+
+\begin{table*}[t]
+  \caption{\textsc{EduStage-Bench} six-wave corpus and complex-survey variance audit ($N = 127{,}173$). Country cells report exact Rubin-replicate weighted raw means with exact SE vs.\ naive PV-averaged i.i.d.\ SE: $\mathrm{Mean}\;(\mathrm{SE}_{\mathrm{exact}}/\mathrm{SE}_{\mathrm{naive}})$. $\mathrm{SE\ Ratio}$ gives five-country mean (and max) underestimation $\mathrm{SE}_{\mathrm{exact}}/\mathrm{SE}_{\mathrm{naive}}$.}
+  \label{tab:overview}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccll@{}}
+    \toprule
+    \textbf{Wave ($N$)} & \textbf{USA} & \textbf{JPN} & \textbf{KOR} & \textbf{DEU} & \textbf{FIN} & \textbf{Design ($M, R$)} & \textbf{SE Ratio} $\uparrow$ \\
+    \midrule
+    TIMSS 15 (28.0k) & $539.2\,(2.3/0.8)$ & $592.8\,(1.9/1.0)$ & $608.0\,(2.2/0.9)$ & $521.6\,(2.0/1.0)$ & $535.3\,(2.0/0.9)$ & $5$, JRR $150\,(.5)$ & $2.33{\times}\,(2.89{\times})$ \\
+    TIMSS 19 (25.0k) & $534.7\,(2.5/0.9)$ & $593.0\,(1.8/1.0)$ & $599.6\,(2.2/1.1)$ & $521.0\,(2.3/1.1)$ & $532.1\,(2.3/1.1)$ & $5$, JRR $150\,(.5)$ & $2.18{\times}\,(2.89{\times})$ \\
+    PISA 18 (28.7k) & $478.2\,(3.2/1.2)$ & $527.0\,(2.5/1.0)$ & $525.9\,(3.1/1.1)$ & $500.0\,(2.6/1.2)$ & $507.3\,(2.0/1.0)$ & $10$, BRR $80\,(.5)$ & $2.37{\times}\,(2.73{\times})$ \\
+    PISA 22 (33.1k) & $464.9\,(4.0/1.4)$ & $535.6\,(2.9/1.2)$ & $527.3\,(3.9/1.3)$ & $474.8\,(3.1/1.1)$ & $484.1\,(1.9/0.9)$ & $10$, BRR $80\,(.5)$ & $2.65{\times}\,(3.05{\times})$ \\
+    PIAAC 1 (7.1k) & $253.9\,(2.1/1.4)$ & $289.1\,(1.6/1.1)$ & $282.2\,(1.5/0.8)$ & $279.2\,(1.6/1.1)$ & $290.6\,(1.4/1.2)$ & $10$, JK $45/80$ & $1.49{\times}\,(1.80{\times})$ \\
+    PIAAC 2 (5.1k) & $251.5\,(2.4/2.0)$ & $298.0\,(1.7/1.4)$ & $273.2\,(2.0/1.3)$ & $281.5\,(1.8/1.6)$ & $301.4\,(2.1/1.8)$ & $10$, BRR $44/80(.3)$ & $1.25{\times}\,(1.50{\times})$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\paragraph{Comparative Education and Quasi-Cohort Tracking.}
+Econometric studies exploit cross-stage variation across countries to separate institutional tracking from national baselines. Hanushek and Woessmann \cite{hanushek2006does} applied country-level difference-in-differences between primary (TIMSS/PIRLS) and secondary (PISA) means, showing early tracking widens inequality without raising mean achievement, while Gust, Hanushek, and Woessmann \cite{gust2024global} mapped regional assessment aggregates onto global basic-skill deficit projections. Later quasi-cohort analyses linked PISA cohorts to PIAAC Cycle 1 adult skills via country-by-attainment aggregates \cite{gustafsson2016lasting,dammrich2018dynamics,green2016effects,green2024effects}, and sociological work identified private shadow tutoring (\emph{hagwon} in South Korea, \emph{juku} in Japan) as a major confounder of adolescent test scores \cite{byun2012revisiting}. No prior work provides an open microdata benchmark linking TIMSS, PISA, and PIAAC Cycle 2 (2022--2023) \cite{oecd2024piaac} at individual distribution resolution with replicate-valid causal ML estimators.
+
+\paragraph{Complex Survey Toolkits and Tabular Benchmarks.}
+Cognitive proficiency in TIMSS, PISA, and PIAAC is latent at the respondent level due to matrix-sampled booklets; agencies release $M$ Plausible Values from posterior IRT conditioning models \cite{mislevy1991randomization}. Valid frequentist inference requires evaluating estimators independently on every PV draw and pooling sampling and imputation variances via Rubin's rules \cite{rubin1987multiple,barnard1999small}, using Fay's BRR \cite{judkins1990fay} or paired JRR weights for two-stage clustering \cite{rutkowski2010international}. Existing R psychometric packages---including \texttt{EdSurvey} \cite{bailey2020edsurvey}, \texttt{intsvy} \cite{caro2017intsvy}, and \texttt{RALSA} \cite{mirazchiyski2021ralsa}---compute single-wave descriptive tables and linear regressions, while \texttt{learningtower} \cite{wang2021learningtower} packages simplified PISA extracts without BRR replicate weights or multi-agency linkage. Hierarchical Linear Models (HLMs) \cite{raudenbush2002hierarchical} remain standard in education research, whereas modern Python tabular ML benchmarks \cite{arik2021tabnet,ding2021retiring,grinsztajn2022tree,hollmann2025accurate} omit Plausible-Value and BRR/JRR protocols entirely.
+
+\paragraph{Optimal Transport and Doubly-Robust Causal ML\@.}
+Deaton \cite{deaton1985panel} pioneered pseudo-panels from repeated cross-sections via coarse cohort cells. Entropic Optimal Transport (OT) via Sinkhorn scaling \cite{cuturi2013sinkhorn,altschuler2017near,peyre2019computational} and unbalanced KL-relaxed transport \cite{chizat2018scaling} enable continuous distribution alignment \cite{courty2017optimal}, and Torous, Gunsilius, and Rigollet \cite{torous2024optimal} established balanced OT for i.i.d.\ two-period nonlinear difference-in-differences; however, existing OT estimators neither anchor origin marginals across three life-course stages nor propagate complex-survey replicate weights. For cross-group decompositions, classical Oaxaca-Blinder estimators \cite{oaxaca1973male,blinder1973wage,fortin2011decomposition} assume global linearity; Double/Debiased Machine Learning (DML) \cite{robins1994estimation,chernozhukov2018double} and Generalized/Causal Forests \cite{wager2018estimation,athey2019generalized,nie2021quasi} provide $\sqrt{N}$-consistent semiparametric inference under flexible nuisance ensembles, paired with omitted-variable sensitivity bounds \cite{vanderweele2017sensitivity,oster2019unobservable,cinelli2020making,chernozhukov2024long}. \textsc{EduStage-Bench} unifies these methods in Python under exact multi-agency survey inference.
+
+\section{EduStage-Bench Curation and Survey Rigor}
+\label{sec:benchmark}
+
+\subsection{Multi-Agency Microdata Ingestion}
+To respect IEA and OECD redistribution rules while removing manual download barriers, \textsc{EduStage-Bench} provides an automated fetcher that streams official public-use files (PUFs), verifies SHA-256 and ZIP central-directory CRC-32 checksums across all student and school archives, and parses SAS (\texttt{.sas7bdat}), SPSS (\texttt{.sav} bytecode/zlib), and CSV files into standardized Parquet schemas across $\mathcal{C} = \{\text{USA}, \text{JPN}, \text{KOR}, \text{DEU}, \text{FIN}\}$ (extensible via \texttt{--countries}):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{Stage 1, Primary (Grade 4, Age $\sim$10):} IEA TIMSS 2015 ($N = 28{,}044$, $909$ schools) and TIMSS 2019 ($N = 25{,}032$, $946$ schools) main-sample Student, Home, and School files (Mathematics primary; Science secondary), excluding paper-bridge and PSI sub-studies to prevent duplicate respondent counting.
+  \item \textbf{Stage 2, Secondary (Age 15):} OECD PISA 2018 ($N = 28{,}697$, $972$ schools) and PISA 2022 ($N = 33{,}121$, $1{,}020$ schools) Student and School files (Mathematics primary; Reading secondary).
+  \item \textbf{Stage 3, Young Adulthood (Ages 16--29):} OECD PIAAC Cycle 1 (2012; $N = 7{,}132$ young adults) and Cycle 2 (2022--2023; $N = 5{,}147$ young adults; Numeracy primary; Literacy secondary).
+\end{itemize}
+
+\paragraph{Five-Regime Core Design and 31-System Extensibility.}
+Many OECD systems omit TIMSS Grade 4 or PIAAC Cycle 2 or sample sub-national jurisdictions (e.g., England, Flanders, Ontario/Quebec) in select waves. Focusing our primary six-wave corpus on $\mathcal{C} = \{\text{USA}, \text{JPN}, \text{KOR}, \text{DEU}, \text{FIN}\}$ guarantees complete national-level PUF coverage across all six waves while spanning five canonical institutional archetypes (decentralized market, curriculum-persistent vs.\ shadow-tutoring East Asian, early-tracking dual-vocational, and late-entry Nordic comprehensive); meanwhile, \texttt{--countries} natively supports $31$ OECD/partner ISO-3 codes (including sub-national TIMSS/PIAAC aliases) for custom wave subsets.
+
+\subsection{Cross-National Harmonization Safeguards}
+Auditing raw schemas across all 30 country-wave cells uncovered five silent schema traps that break naive cross-national merges, each resolved deterministically in \textsc{EduStage-Bench}:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{US TIMSS Parent-Survey Omission and Measurement-Aligned SES:} USA omits the TIMSS Home (\texttt{ASH}) parent survey ($0\%$ parental education coverage vs.\ $65\%$--$99\%$ in peers), whereas student-reported childhood books ($84.1\%$--$99.5\%$) and digital/study possessions ($86.3\%$--$99.6\%$) are universal. We preserve genuine \texttt{NaN} masks on all covariates and construct three aligned indices: a 4-item SES composite for pairs administering \texttt{ASH}, a shared 2-item student-reported composite (\texttt{student\_ses\_z}: $0.45 z_{\text{books}} + 0.25 z_{\text{poss}}$) enforcing identical measurement across TIMSS pairs involving USA, and a stage-invariant childhood anchor (\texttt{invariant\_ses}: $0.55 z_{\text{books}} + 0.45 z_{\text{parent\_ISCED}}$, zero PISA \texttt{ESCS} fallback) across TIMSS, PISA, and PIAAC.
+  \item \textbf{ISCED-2011 Recoding and School Tracking Coverage:} PISA 2022 expanded \texttt{HISCED} from 7 ISCED-1997 codes to 10 ISCED-2011 codes; mapping $\le 3$ (below upper secondary), $4\text{--}6$ (upper secondary/post-secondary non-tertiary), and $\ge 7$ (tertiary) restores cross-wave attainment consistency (e.g., Germany Tier 1: $21.0\%$ in 2018 vs.\ $22.4\%$ in 2022). In PISA 2018, where ability-grouping items were optional, we derive \texttt{tracking\_selectivity\_z} from principal academic-record admission items (\texttt{SC012Q01TA}/\texttt{02TA}, $86.6\%$--$100\%$ coverage).
+  \item \textbf{Books Scale and Instructional vs.\ Study Hours:} PISA 2022 split the lowest books tier into ``none'' vs.\ ``1--10''; we align all six waves onto a 5-tier scale ($\le 10$, $11$--$25$, $26$--$100$, $101$--$200$, $>200$ books). Because TIMSS measures formal instructional hours whereas PISA captures formal classes plus out-of-school homework/study, we store \texttt{weekly\_\allowbreak instructional\_\allowbreak hours} separately from \texttt{weekly\_\allowbreak study\_\allowbreak hours} and reconcile US daily block-period reporting.
+  \item \textbf{Confidentiality Age Bands in PIAAC:} USA and Germany suppress single-year age in PIAAC PUFs ($0\%$) but populate five-year Labor Force Survey bands ($100\%$ across all five nations), enabling exact birth-cohort disaggregation ($16$--$19$, $20$--$24$, $25$--$29$) and official PSU clustering via (\texttt{VARSTRAT}, \texttt{VARUNIT}).
+  \item \textbf{Equal-Senate Standardization:} Because sample sizes vary across countries (e.g., $N = 10{,}239$ in Finland PISA 2022 vs.\ $4{,}552$ in USA), we normalize country weights within each wave so $\sum_{i \in c} \tilde{w}_i = 1/|\mathcal{C}| = 0.20$ (senate weights) and standardize each PV draw $m \in \{1, \dots, M\}$ independently to mean $0$, unit SD ($z$-scores), and mid-rank percentiles $P_{i,m} \in [0, 100]$.
+\end{enumerate}
+
+\subsection{Barnard-Rubin Replicate Inference Protocol}
+For any scalar target $\theta$, we never average PVs prior to estimation. For each draw $m \in \{1, \dots, M\}$, we compute the base-weighted point estimate $\hat{\theta}_m^{(0)}$ under $w^{(0)}$ and $R_c$ replicate estimates $\{\hat{\theta}_m^{(r)}\}_{r=1}^{R_c}$ under official replicate weights $w^{(r)}$, yielding sampling variance $U_m = \sum_{r=1}^{R_c} c_{\text{rep},c} (\hat{\theta}_m^{(r)} - \hat{\theta}_m^{(0)})^2$. \textsc{EduStage-Bench} parses per-country replication parameters directly from each PUF: $c_{\text{rep}} = 0.5$ across $75$ paired JRR zones ($R = 150$, $\nu_{\text{com}} = 75$) in TIMSS; Fay-BRR $c_{\text{rep}} = [80(1 - 0.5)^2]^{-1} = 0.05$ ($R = 80$, $\nu_{\text{com}} = 79$) in PISA; country-specific \texttt{JK1}/\texttt{JK2} ($R = 45, c_{\text{rep}} = 1.0$ for USA; $R = 80, c_{\text{rep}} \in \{79/80, 1.0\}$ for peers) in PIAAC Cycle 1; and Fay-BRR with \texttt{VEFAYFAC} $k = 0.3$ ($c_{\text{rep}} = [R_c(1 - 0.3)^2]^{-1}$, where \texttt{VENREPS} $R_{\text{USA}} = 44 \implies c_{\text{rep}} = 0.04638$ and $R_{\text{peers}} = 80 \implies c_{\text{rep}} = 0.02551$, $\nu_{\text{com}} = R_c - 1$) in PIAAC Cycle 2. Pooling across all $M$ draws via Rubin's rules \cite{rubin1987multiple,barnard1999small} yields $\bar{\theta} = \frac{1}{M}\sum_{m=1}^M \hat{\theta}_m^{(0)}$, total variance $T(\bar{\theta}) = \bar{U} + (1 + M^{-1})B$ where $B = \frac{1}{M - 1}\sum_{m=1}^M (\hat{\theta}_m^{(0)} - \bar{\theta})^2$, and Barnard-Rubin degrees of freedom $\nu = (\nu_M^{-1} + \hat{\nu}_{\text{obs}}^{-1})^{-1}$. Table~\ref{tab:overview} confirms that this protocol reproduces official IEA and OECD published country means and standard errors to within $0.1$ points across all six waves, whereas naive PV pre-averaging understates true uncertainty by $1.25\times$--$2.65\times$ (inflating $\alpha = 0.05$ false-positive rates to $11.7\%$--$46.0\%$). Unweighted means distort Finland's PISA 2022 score by $-8.82$ points and Germany/Finland PIAAC Cycle 2 scores by $+4.22$ points.
+
+\section{Three-Pillar Causal and OT Methodology}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/fig2_counterfactual_heatmap.pdf}
+  \caption{Doubly-Robust $5\times 5$ Counterfactual Policy Transport matrices $\hat{\mu}_{c \to c'}$ (equal-senate SD units; bracketed diagonals denote factual means) across (a) Primary (TIMSS 2019), (b) Secondary (PISA 2022), and (c) Young Adulthood (PIAAC Cycle 2), with (d) ML Oaxaca-Blinder decomposition of US bilateral gaps into institutional regime effects and family-SES endowments (95\% CIs).}
+  \label{fig:counterfactual}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{Counterfactual transport of the US student distribution ($P_{\mathrm{USA}}$) into peer regimes ($c'$), reporting Doubly-Robust institutional effects $\widehat{\Delta}^{\mathrm{inst}}_{\mathrm{USA}\to c'}$ across all three stages ($\pm$ Barnard-Rubin 95\% CI half-width and Holm-Bonferroni $p_{\mathrm{Holm}}$), Age-15 SES endowments $\widehat{\Delta}^{\mathrm{comp}}$, and US-threshold $Q_1$ vs.\ $Q_4$ subgroup CATEs (SD).}
+  \label{tab:counterfactual}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    $c'$ & \textbf{G4 Inst.\ ($p$)} & \textbf{15 Inst.\ ($p$)} & \textbf{15 SES} & \textbf{Adult Inst.\ ($p$)} & \textbf{Age-15} $Q_1$/$Q_4$ & \textbf{Adult} $Q_1$/$Q_4$ \\
+    \midrule
+    JPN & \textbf{+0.59${\pm}$0.10} ($2\text{e-}13$) & \textbf{+0.43${\pm}$0.13} ($3\text{e-}8$) & $+0.28{\pm}0.11$ & \textbf{+0.82${\pm}$0.17} ($9\text{e-}11$) & $+0.38{\pm}0.19$/$+0.40{\pm}0.25$ & \textbf{+1.15${\pm}$0.53}/$+0.75{\pm}0.24$ \\
+    KOR & \underline{$+0.49{\pm}0.09$} ($9\text{e-}16$) & $+0.31{\pm}0.15$ ($3\text{e-}4$) & $+0.32{\pm}0.12$ & $+0.14{\pm}0.15$ ($0.063$) & $+0.27{\pm}0.33$/$+0.40{\pm}0.18$ & $+0.31{\pm}0.35$/$+0.12{\pm}0.23$ \\
+    DEU & $-0.27{\pm}0.08$ ($3\text{e-}9$) & $+0.08{\pm}0.07$ ($0.058$) & $+0.02{\pm}0.06$ & $+0.47{\pm}0.10$ ($9\text{e-}11$) & $+0.01{\pm}0.11$/$+0.12{\pm}0.12$ & $+0.48{\pm}0.20$/$+0.58{\pm}0.20$ \\
+    FIN & $-0.21{\pm}0.10$ ($2\text{e-}4$) & $-0.01{\pm}0.07$ ($0.77$) & $+0.20{\pm}0.05$ & \underline{$+0.64{\pm}0.14$} ($5\text{e-}11$) & $-0.01{\pm}0.10$/$-0.08{\pm}0.10$ & \underline{$+0.60{\pm}0.36$}/\textbf{+0.80${\pm}$0.23} \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\subsection{Pillar 1: Origin-Anchored Semi-Relaxed Sinkhorn Optimal Transport}
+\label{sec:ot}
+To trace how an education system transforms human capital across unmatched cross-sections---linking Grade 4 children in TIMSS 2015 (ages 9--10, born $\sim$2004--2006) to Age 15 adolescents in PISA 2022 (born 2006--2007; paired with PISA 2018 born 2002--2003) and young adults in PIAAC Cycle 2 (fielded 2022--2023; synthetic cross-sectional Ages 16--29 spanning birth years $\sim$1993--2007, disaggregated into five-year birth cohorts $16$--$19$ [2003--2007], $20$--$24$ [1998--2003], and $25$--$29$ [1993--1998])---we match micro-strata within each country $c$ strictly on stage-invariant childhood-origin coordinates $Z_i \in [0, 1]^4$ (gender, immigrant origin, 5-tier childhood books, and global \texttt{invariant\_ses} rank).
+
+Partitioning observations into sufficient demographic-SES micro-strata ($K \approx 220\text{--}340$ cells per country-stage) preserves weighted cell means identically while enabling batch-BLAS Sinkhorn replication across all active replicate pairs and all un-averaged PV draws ($M_1 = 5, M_2 = 10, M_3 = 10$). Notice a structural identity of balanced within-country OT: if a coupling enforces both $\Pi\mathbf{1} = a_s$ and $\Pi^\top\mathbf{1} = b_t$, then the overall transported mean $\mathbf{1}^\top \Pi \bar{Y}_t = b_t^\top \bar{Y}_t$ collapses identically to the raw target cross-sectional mean, failing to adjust for compositional drift across waves. While we retain balanced Sinkhorn (rounded to the exact transportation polytope via Altschuler-Weed-Rigollet projection \cite{altschuler2017near} with marginal error $< 10^{-16}$) as a cross-sectional baseline, our primary estimator solves \emph{Origin-Anchored Semi-Relaxed Sinkhorn OT} \cite{chizat2018scaling}, holding Grade 4 childhood-origin weights $a_1$ strictly fixed while relaxing the target marginal via a KL penalty $\tau_{\text{KL}}\bar{c}\operatorname{KL}(\Pi^\top\mathbf{1} \,\|\, b_t)$ ($\tau_{\text{KL}} = 0.50$, $\varepsilon = 0.05$):
+\begin{equation}
+  \begin{aligned}
+    \Pi^*_{s\to t} = \arg\min_{\Pi \ge 0}\; &\langle C, \Pi \rangle + \varepsilon \bar{c} \sum_{u,v} \Pi_{uv}(\log \Pi_{uv} - 1) \\
+    &+ \tau_{\mathrm{KL}}\bar{c}\,\mathrm{KL}(\Pi^\top\mathbf{1}\,\|\,b_t) \quad \text{s.t.}\; \Pi \mathbf{1} = a_s,
+  \end{aligned}
+  \label{eq:sinkhorn}
+\end{equation}
+where $C_{uv} = \|\Lambda^{1/2}(\bar{Z}^{(s)}_u - \bar{Z}^{(t)}_v)\|_2^2$ and $\bar{c}$ is the median positive cost. Stabilized Chizat scaling updates $u \leftarrow \log a_s - \operatorname{logsumexp}_v(v_v - C_{uv}/(\varepsilon\bar{c}))$ and $v \leftarrow \frac{\tau_{\text{KL}}}{\tau_{\text{KL}} + \varepsilon}[\log b_t - \operatorname{logsumexp}_u(u_u - C_{uv}/(\varepsilon\bar{c}))]$ are batch-vectorized over all source and target replicate weights $(a_s^{(r)}, b_t^{(q)})$, mapping every Grade 4 micro-stratum $u$ and origin quartile $Q_q$ to transported Secondary and Adult percentile expectations $\widehat{P}_{t,m}(u) = (\Pi^*_{1\to t}\bar{Y}^{(t)}_m)_u / a_{1,u}$ with Welch-Satterthwaite cross-wave degrees of freedom.
+
+\subsection{Pillar 2: Shared-Support Doubly-Robust Policy Transport}
+\label{sec:dml}
+Pillar 2 estimates the $5\times 5$ counterfactual matrix $\mu_{c \to c'} = \mathbb{E}_{X \sim P_c}[\mathbb{E}[Y \mid X, C = c']]$: \emph{How would Origin Country $c$'s student population perform under Target Country $c'$'s schooling regime?} To prevent positivity collapse and covariate measurement asymmetry when an item is uncollected in one country (such as US TIMSS omitting \texttt{ASH} parent items), we enforce a pairwise shared-support filter $\mathcal{X}_{c,c'} = \{j \in \mathcal{X}_{\text{pre}} : \min(\text{obs}_c(j), \text{obs}_{c'}(j)) \ge 0.20\}$ and switch both countries in \texttt{ASH}-omitted TIMSS pairs to the shared 2-item student-reported \texttt{student\_ses\_z}.
+
+We run 5-fold \emph{school-clustered} cross-fitting (\texttt{GroupKFold} on schools in TIMSS/PISA and PSUs in PIAAC) independently on \emph{every} PV draw $m \in \{1, \dots, M\}$, fitting \textsc{EduStage-Ensemble} $\hat{g}^{(-k)}_{c',m}(X)$ (a simplex-stacked convex blend of survey-weighted degree-2 polynomial ridge, regularized shallow \texttt{HistGBDT}, and gated feature-attention \texttt{TabResAttnNet}) alongside a cross-fitted pairwise propensity learner $\hat{e}^{(-k)}_c(X) = \widehat{P}(C = c \mid X_{\mathcal{X}_{c,c'}}, C \in \{c, c'\}) \in [0.02, 0.98]$. The Hájek Doubly-Robust (DR-AIPW) transport estimator on draw $m$ is:
+\begin{equation}
+  \begin{aligned}
+    \hat{\mu}_{c \to c', m}^{\mathrm{DR}} &= \frac{\sum_{i \in c} w_i^{(0)} \hat{g}_{c',m}(X_i)}{\sum_{i \in c} w_i^{(0)}} \\
+    &\quad + \frac{\sum_{j \in c'} w_j^{(0)} \hat{\omega}_{c/c'}(X_j)\big(Y_{j,m} - \hat{g}^{(-k_j)}_{c',m}(X_j)\big)}{\sum_{j \in c'} w_j^{(0)} \hat{\omega}_{c/c'}(X_j)},
+  \end{aligned}
+  \label{eq:dr_transport}
+\end{equation}
+where $\hat{\omega}_{c/c'}(x) = \hat{e}_c(x)/(1 - \hat{e}_c(x))$. Because the cross-fitted DR-AIPW score is Neyman-orthogonal with respect to first-stage nuisances $(\hat{g}, \hat{e})$ \cite{chernozhukov2018double}, nuisance estimation error is $o_p(N^{-1/2})$ and design variance is consistently evaluated by re-weighting outer Hájek score means $(\delta_{c,m}^{(r)}, \eta_{c',m}^{(s)})$ across independent national replicate weights $(w_c^{(r)}, w_{c'}^{(s)})$ for both $\widehat{\Delta}^{\text{inst}}_{c \to c', m} = \hat{\mu}^{\text{DR}}_{c \to c', m} - \hat{\mu}_{c \to c, m}$ and $\widehat{\Delta}^{\text{comp}}_{c \to c', m} = \hat{\mu}_{c' \to c', m} - \hat{\mu}^{\text{DR}}_{c \to c', m}$:
+\begin{equation}
+  \begin{aligned}
+    U_m\big(\widehat{\Delta}^{\mathrm{inst}}_{c \to c'}\big) &= c_{\mathrm{rep},c}\sum_{r=1}^{R_c}\big(\delta_{c,m}^{(r)} - \delta_{c,m}^{(0)}\big)^2 \\
+    &\quad + c_{\mathrm{rep},c'}\sum_{s=1}^{R_{c'}}\big(\eta_{c',m}^{(s)} - \eta_{c',m}^{(0)}\big)^2,
+  \end{aligned}
+  \label{eq:two_country_var}
+\end{equation}
+alongside Crump-Imbens $\hat{e}_c(X) \in [0.10, 0.90]$ overlap-trimmed contrasts \cite{crump2009dealing}. Re-estimating Equation~\eqref{eq:dr_transport} after conditioning strictly on structural school levers (principal resource adequacy, academic tracking selectivity, and school mean formal instructional hours) quantifies controlled school-lever attribution.
+
+\subsection{Pillar 3: Cluster-Honest Causal Forests and 4D Pareto Frontier}
+\label{sec:pareto}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/fig3_pareto_frontier.pdf}
+  \caption{Multi-objective equity and Pareto frontier evaluation. (a) Cluster-Honest Causal Forest CATE curves $\hat{\tau}_{\mathrm{USA}\to c'}(s)$ (Barnard-Rubin replicate 95\% CIs across all PVs) over US origin SES percentiles at Age 15 (solid) and Young Adulthood (dashed). (b) Normalized 4D trade-off polygons across all five countries. (c) Dirichlet preference-simplex win shares across $10{,}000$ draws with 95\% replicate CIs (asterisks mark Pareto-undominated regimes: \texttt{JPN}, \texttt{FIN}, and \texttt{DEU}).}
+  \label{fig:pareto}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{De-duplicated 4D systemic performance ($J_1, J_2$ in pooled SD; $J_3, J_4$ in composite $z$-units; $\pm$ Barnard-Rubin $t_{\nu,0.975}$ 95\% CI half-width), posterior Pareto frontier probability across $2{,}000$ replicate draws, and $10{,}000$-draw Dirichlet simplex win share.}
+  \label{tab:pareto}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Sys.} & $J_1$: \textbf{Mastery} $\uparrow$ & $J_2$: $Q_1$ \textbf{Mobility} $\uparrow$ & $J_3$: \textbf{Time/Belong} $\uparrow$ & $J_4$: \textbf{Ret./Work} $\uparrow$ & \textbf{Frontier (Prob.)} & \textbf{Win [95\% CI]} $\uparrow$ \\
+    \midrule
+    \textbf{JPN} & \textbf{+0.248${\pm}$0.072} & \textbf{$-$0.132${\pm}$0.181} & \underline{$+0.376{\pm}0.152$} & \underline{$+0.623{\pm}0.324$} & \textbf{Yes (100\%)} & \textbf{93.8\%} $[87, 97]$ \\
+    \textbf{FIN} & $-0.226{\pm}0.052$ & $-0.736{\pm}0.132$ & \textbf{+1.024${\pm}$0.095} & $+0.284{\pm}0.385$ & \textbf{Yes (100\%)} & \underline{6.2\%} $[3, 12]$ \\
+    \textbf{DEU} & $-0.273{\pm}0.038$ & $-0.818{\pm}0.072$ & $-0.011{\pm}0.103$ & \textbf{+0.676${\pm}$0.313} & \textbf{Yes (57\%)} & $0.0\%$ $[0, 2]$ \\
+    KOR & \underline{$-0.051{\pm}0.067$} & \underline{$-0.478{\pm}0.161$} & $-0.255{\pm}0.156$ & $-1.657{\pm}0.528$ & No (JPN; $0.1\%$) & $0.0\%$ $[0, 0]$ \\
+    USA & $-0.365{\pm}0.043$ & $-0.871{\pm}0.053$ & $-1.134{\pm}0.107$ & $+0.074{\pm}0.421$ & No (3 sys.; $0.4\%$) & $0.0\%$ $[0, 0]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+We estimate Conditional Institutional Effects $\tau_{\text{USA}\to c'}(x)$ across all $M$ Plausible Values via: (1) a \emph{School-Clustered Honest Orthogonal Causal Forest} \cite{wager2018estimation,athey2019generalized,nie2021quasi} that subsamples $80\%$ of school-cluster blocks per tree $b$ and splits them $50/50$ into disjoint structure clusters $\mathcal{S}_{\text{tr}}^{(b)}$ and honest leaf-estimation clusters $\mathcal{S}_{\text{est}}^{(b)}$ over cross-fitted R-learner residuals $(\tilde{Y}_i, \tilde{T}_i)$, $\hat{\tau}_b(\ell) = (\sum_{i \in \mathcal{S}_{\text{est}}^{(b)} \cap \ell} w_i \tilde{T}_i \tilde{Y}_i + \lambda \bar{\tau})/(\sum_{i \in \mathcal{S}_{\text{est}}^{(b)} \cap \ell} w_i \tilde{T}_i^2 + \lambda)$, propagating two-country BRR/JRR replicate weights through honest leaf moments and SES kernel weights via Barnard-Rubin's rules; and (2) exact subgroup DR-AIPW contrasts gated strictly by \emph{US origin SES quartile thresholds} applied identically to origin and target samples.
+
+Finally, we construct a de-duplicated 4D systemic objective vector $J(c') = (J_1, J_2, J_3, J_4)$ with zero overlapping inputs across axes: (1) \emph{3-Stage Counterfactual Mastery} $J_1 = \frac{1}{3}\sum_{s=1}^3 \hat{\mu}^{(s)}_{\text{USA}\to c'}$; (2) \emph{Bottom-Quartile Mobility} $J_2 = \frac{1}{3}\sum_{s=1}^3 \hat{\mu}^{(s)}_{\text{USA}\to c'}(Q_1)$; (3) \emph{Secondary Study-Time Efficiency and Belonging} $J_3 = \frac{1}{2}[z(\text{PISA}$ $\text{Counterfactual}$ $\text{Points}/\text{Weekly}$ $\text{Study}$ $\text{Hours}) + z(\bar{B}_{c'})]$; and (4) \emph{Post-Secondary Retention and Workforce Conversion} $J_4 = \frac{1}{3}[z(\Delta P_{2\to 3}) + z(\text{Employment}_{20\text{--}29}) + z(\text{Wage Return/SD})]$. Over $10{,}000$ draws $\alpha \sim \operatorname{Dir}(\mathbf{1}_4)$ and $2{,}000$ Monte Carlo Rubin-replicate draws of $J(c')$, we compute posterior Pareto frontier probabilities, simplex win shares with $95\%$ CIs, and expected regret.
+
+\section{Empirical Findings and Validation}
+\label{sec:experiments}
+
+All $\pm$ intervals below denote exact Barnard-Rubin $95\%$ confidence interval half-widths ($t_{\nu,0.975}\,\text{SE}$).
+
+\subsection{Life-Course Human-Capital Trajectories (RQ1)}
+\label{sec:exp_ot}
+Figure~\ref{fig:ot_trajectories} plots Origin-Anchored Semi-Relaxed Sinkhorn trajectories ($\varepsilon = 0.05$, $\tau_{\text{KL}} = 0.50$). Holding Grade 4 childhood-origin marginals fixed exposes three life-course reversals:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{East Asian Divergence (Japanese Persistence vs.\ Korean Attrition):} South Korea leads Grade 4 mathematics at the $68.3\text{rd} \pm 1.4$ pooled percentile, ahead of Japan at $62.6 \pm 1.3$. Japan preserves virtually its entire human-capital edge through Age 15 ($59.8 \pm 1.6$) and Young Adulthood ($58.3 \pm 1.7$; net drift $-4.25 \pm 2.12$\,pp, $80.0\%$ ages 20--29 employment, and $+0.714$ [SE $0.099$] wage deciles/SD). South Korea leaks $-8.33 \pm 2.33$\,pp by Age 15 ($59.9 \pm 1.9$) and $-15.37 \pm 2.81$\,pp after secondary school ($44.6 \pm 2.1$; net $-23.70 \pm 2.55$\,pp), paired with delayed labor entry ($63.2\%$ employment) and flat early-career cognitive wage returns ($+0.024$, SE $0.175$) despite $76.0\%$ ages 25--29 tertiary attainment.
+  \item \textbf{Nordic Compounding and German Dual-Vocational Recovery:} Finland begins Grade 4 at $40.7 \pm 1.5$ (reflecting school entry at age 7), advances $+4.91 \pm 1.79$\,pp by Age 15 ($45.6 \pm 1.1$), and surges $+14.26 \pm 2.18$\,pp into Young Adulthood to rank first ($59.9 \pm 1.9$; $60.8$ under balanced marginals). Bottom-quartile Finnish youth ($Q_1$) climb from $31.8$ to $50.9 \pm 3.4$, surpassing affluent top-quartile US young adults ($Q_4$, $46.6 \pm 4.3$). Germany starts lowest at Grade 4 ($35.3 \pm 1.4$) but gains $+8.22 \pm 2.10$\,pp by Age 15 and $+6.04 \pm 2.34$\,pp in Adulthood ($49.6 \pm 1.7$), converting numeracy into earnings ($+0.676$ [SE $0.099$] deciles/SD, $77.3\%$ employment) via dual apprenticeships.
+  \item \textbf{US Attrition and Cohort/Domain Checks:} USA starts Grade 4 ahead of Finland and Germany ($43.1 \pm 1.5$) but erodes across transitions ($\Delta P_{1\to 2} = -1.98 \pm 2.41$\,pp; $\Delta P_{2\to 3} = -6.06 \pm 2.76$\,pp) to $35.1 \pm 2.1$ overall and $24.0 \pm 2.3$ in $Q_1$. Appendix Table~\ref{tab:cohort_domain} confirms that South Korea's post-secondary drop holds across every five-year PIAAC Cycle 2 birth cohort ($44.0$ at ages $16$--$19$, $43.4$ at $20$--$24$, and $46.3$ at $25$--$29$ post-conscription/post-university, while Finland climbs monotonically $53.8 \to 59.6 \to 65.6$) and replicates on \text{Science} $\to$ \text{Reading} $\to$ \text{Literacy} (Korea $-20.1$\,pp vs.\ Finland $+14.3$\,pp and Germany $+9.0$\,pp).
+\end{itemize}
+
+\subsection{Counterfactual Policy Transport and Structural Levers (RQ2)}
+\label{sec:exp_dml}
+
+\begin{table*}[t]
+  \caption{Five-fold school-disjoint out-of-fold predictive accuracy across all $M$ Plausible Values, reporting weighted RMSE, Within-Country / Pooled weighted $R^2$ (\%), and SES-decile Expected Calibration Error ($\mathrm{ECE}$).}
+  \label{tab:predictive}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{lccccccccc}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{Primary (TIMSS 19, $M{=}5$)}} & \multicolumn{3}{c}{\textbf{Secondary (PISA 22, $M{=}10$)}} & \multicolumn{3}{c}{\textbf{Adult (PIAAC Cy2, $M{=}10$)}} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+    \textbf{Learner} & \textbf{RMSE} $\downarrow$ & $R^2_{\mathrm{in}}/R^2_{\mathrm{pool}}$ $\uparrow$ & $\mathrm{ECE}$ $\downarrow$ & \textbf{RMSE} $\downarrow$ & $R^2_{\mathrm{in}}/R^2_{\mathrm{pool}}$ $\uparrow$ & $\mathrm{ECE}$ $\downarrow$ & \textbf{RMSE} $\downarrow$ & $R^2_{\mathrm{in}}/R^2_{\mathrm{pool}}$ $\uparrow$ & $\mathrm{ECE}$ $\downarrow$ \\
+    \midrule
+    HLM (Mixed-Effects) & $0.831$ & $17.4$/$30.9$ & $0.034$ & $0.826$ & $25.6$/$31.8$ & $0.034$ & \underline{$0.838$} & \textbf{21.9}/\underline{$29.9$} & $0.040$ \\
+    Honest Forest \cite{wager2018estimation} & $0.835$ & $16.6$/$30.4$ & $0.036$ & $0.831$ & $24.7$/$31.0$ & $0.036$ & $0.874$ & $14.4$/$23.6$ & $0.071$ \\
+    \texttt{TunedMLP} & $0.830$ & $17.6$/$31.1$ & \textbf{0.015} & $0.822$ & $26.2$/$32.4$ & $0.021$ & $0.848$ & $19.6$/$28.1$ & $0.034$ \\
+    \texttt{TabResAttnNet} & $0.833$ & $16.9$/$30.6$ & $0.021$ & $0.828$ & $25.2$/$31.4$ & $0.021$ & $0.862$ & $17.1$/$25.7$ & $0.052$ \\
+    \texttt{StochasticGBDT} & \underline{$0.827$} & \underline{$18.1$}/\underline{$31.6$} & \underline{$0.016$} & \underline{$0.816$} & \underline{$27.4$}/\underline{$33.4$} & \textbf{0.016} & $0.846$ & $19.9$/$28.5$ & \underline{$0.018$} \\
+    \texttt{HistGBDT} & $0.843$ & $14.8$/$28.9$ & $0.020$ & $0.825$ & $25.9$/$32.0$ & \underline{$0.020$} & $0.853$ & $18.6$/$27.2$ & \textbf{0.010} \\
+    \textbf{\textsc{EduStage-Ensemble}} & \textbf{0.825} & \textbf{18.5}/\textbf{31.9} & \textbf{0.015} & \textbf{0.814} & \textbf{27.8}/\textbf{33.8} & \textbf{0.016} & \textbf{0.837} & \underline{$21.8$}/\textbf{30.0} & \underline{$0.018$} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/fig4_sensitivity_temporal.pdf}
+  \caption{Observational robustness and cross-wave stability. (a) Chernozhukov et al.\ \cite{chernozhukov2024long} nonparametric DML Riesz-representer worst-case regime effects under omitted confounders benchmarked at $1\times\text{--}3\times$ non-collinear childhood home literary capital ($RV_{q=1}$). (b) Cross-wave $5\times 5$ counterfactual matrix concordance across pre- and post-pandemic cycles.}
+  \label{fig:robustness}
+\end{figure*}
+
+Figure~\ref{fig:counterfactual} and Table~\ref{tab:counterfactual} report the $5\times 5$ Doubly-Robust counterfactual matrices and Oaxaca-Blinder decompositions:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{Separating Family Capital from Institutional Regimes:} Enforcing shared 2-item student-reported SES (\texttt{student\_\allowbreak ses\_z}) across \texttt{ASH}-omitted Grade 4 pairs doubles effective overlap ($\text{ESS} = 0.21\text{--}0.61$), identifying primary institutional advantages in Japan ($+0.59 \pm 0.10$\,SD, $p_{\text{Holm}} = 2.0\times 10^{-13}$) and South Korea ($+0.49 \pm 0.09$\,SD, $p_{\text{Holm}} = 8.9\times 10^{-16}$). At Age 15 (PISA 2022), $50.9\%$ ($+0.32 \pm 0.12$\,SD) of South Korea's raw $+0.63$\,SD lead over USA reflects family SES endowment, leaving a $+0.31 \pm 0.15$\,SD institutional effect ($p_{\text{Holm}} = 2.6\times 10^{-4}$) that fades to non-significance in young adulthood ($+0.14 \pm 0.15$\,SD, $p_{\text{Holm}} = 0.063$). Conversely, Japan delivers $+0.43 \pm 0.13$\,SD at Age 15 ($p_{\text{Holm}} = 2.9\times 10^{-8}$) and expands to $+0.82 \pm 0.17$\,SD in Adulthood ($p_{\text{Holm}} = 8.8\times 10^{-11}$).
+  \item \textbf{Post-Secondary Payoffs in Finland and Germany:} Transporting US students into Finland or Germany yields lower Grade 4 scores ($-0.21 \pm 0.10$ and $-0.27 \pm 0.08$\,SD), and Finland's raw $+0.19$\,SD PISA 2022 lead over USA is entirely family-SES endowment ($+0.20 \pm 0.05$ vs.\ $-0.01 \pm 0.07$\,SD institutional contrast, $p_{\text{Holm}} = 0.77$). By Young Adulthood, US-distributed cohorts under Finland's or Germany's regimes gain $+0.64 \pm 0.14$\,SD ($p_{\text{Holm}} = 4.9\times 10^{-11}$) and $+0.47 \pm 0.10$\,SD ($p_{\text{Holm}} = 8.8\times 10^{-11}$), replicated on Adult Literacy ($25$-cell $r = 0.951$: Japan $+0.56 \pm 0.15$, Finland $+0.54 \pm 0.13$, Germany $+0.24 \pm 0.09$, South Korea $-0.10 \pm 0.15$\,SD).
+  \item \textbf{Controlled Structural School-Lever Attribution:} Conditioning strictly on school resource adequacy, academic tracking selectivity, and school mean formal instructional hours in PISA 2022 accounts for South Korea's secondary institutional edge ($+0.31 \to -0.09$\,SD, $+0.40$\,SD mediated by resource and schedule intensity), whereas Japan's unmediated curriculum/pedagogical effect strengthens to $+0.79$\,SD.
+\end{enumerate}
+
+\subsection{SES Heterogeneity and 4D Pareto Frontier (RQ3)}
+\label{sec:exp_pareto}
+
+Gating subgroups cleanly on US SES quartile thresholds yields consistent, near-parallel institutional shifts across Table~\ref{tab:counterfactual} and Figure~\ref{fig:pareto}(a): in Young Adulthood, Japan lifts US $Q_1$ youth by $+1.15 \pm 0.53$\,SD and $Q_4$ youth by $+0.75 \pm 0.24$\,SD ($Q_1 - Q_4$ difference $p = 0.16$), Finland lifts $Q_1$ by $+0.60 \pm 0.36$\,SD and $Q_4$ by $+0.80 \pm 0.23$\,SD, and Germany lifts $Q_1$ by $+0.48 \pm 0.20$\,SD and $Q_4$ by $+0.58 \pm 0.20$\,SD, raising disadvantaged achievement without widening inequality. Note why Figure~\ref{fig:pareto}(a)'s Age-15 \texttt{USA}$\to$\texttt{JPN} causal forest curve ($+0.49$ to $+0.65$\,SD) sits above Table~\ref{tab:counterfactual}'s full-US DR-AIPW contrasts ($+0.38/+0.40$\,SD): within each honest leaf, R-learner orthogonal weights $\tilde{T}_i^2$ target the propensity-overlap estimand weighted by $e(X_i)(1 - e(X_i))$ \cite{crump2009dealing,nie2021quasi}---matching Table~\ref{tab:dr_ablation}'s Crump-trimmed $+0.658$\,SD---because Japan's $0.9\%$ immigrant share vs.\ $24.8\%$ in USA down-weights low-overlap immigrant cells relative to the unweighted full-US target distribution.
+
+On the de-duplicated 4D Pareto frontier (Table~\ref{tab:pareto}), \textbf{Japan} ($100\%$ posterior frontier probability) and \textbf{Finland} ($100\%$) capture virtually the entire uniform preference simplex, joined by \textbf{Germany} ($57\%$ frontier probability) on the dual-vocational retention/workforce corner ($J_4 = +0.676 \pm 0.313$). Japan strictly dominates South Korea across all four axes, winning $93.8\%$ ($95\%$ CI $[87\%, 97\%]$; regret $0.01\sigma$) of Dirichlet draws. Finland captures $6.2\%$ ($[3\%, 12\%]$) and leads $J_3$ ($+1.024 \pm 0.095$), achieving $17.4$ counterfactual PISA points per study hour on $26.9$\,h/wk total secondary study time (vs.\ $35.5$\,h in Japan, $38.1$\,h in South Korea, and $33.2$\,h in USA). USA is strictly dominated across all four objectives by Japan, Germany, and Finland ($0.4\%$ frontier probability, regret $2.09\sigma$).
+
+\subsection{Predictive Calibration, Nonparametric OVB Bounds, and Temporal Stability (RQ4)}
+\label{sec:exp_val}
+
+\paragraph{All-PV Predictive Accuracy, Calibration, and School ICCs\@.}
+Table~\ref{tab:predictive} evaluates seven learner families (including \texttt{TunedMLP} and exact-split subsampled \texttt{StochasticGBDT}) across all $M$ PVs under 5-fold school-disjoint CV (fold RMSE SEs $0.003\text{--}0.008$). Simplex-stacked \textsc{EduStage-Ensemble} achieves the lowest weighted RMSE and highest pooled $R^2$ across \emph{all three stages} ($0.825 / 31.9\%$, $0.814 / 33.8\%$, and $0.837 / 30.0\%$), outperforming \texttt{StochasticGBDT} and cutting SES-decile $\text{ECE}$ by $53\%$--$56\%$ vs.\ HLM ($0.034 \to 0.015$, $0.034 \to 0.016$, and $0.040 \to 0.018$). HLM school ICCs corroborate structural tracking: between-school variance jumps from Grade 4 to Age 15 in high-school-sorted Japan ($4.0\% \to 31.9\%$) and early-tracked Germany ($13.0\% \to 22.9\%$), whereas comprehensive Finland remains unstratified ($5.1\% \to 4.5\%$).
+
+\paragraph{Nonparametric DML Sensitivity to Shadow-Tutoring Confounding.}
+Applying Chernozhukov et al.'s nonparametric DML Riesz-representer bounds \cite{chernozhukov2024long} across all $M$ PVs (benchmarked against childhood home literary capital excluding collinear composite SES; Figure~\ref{fig:robustness}a) uncovers a sharp East Asian divide. South Korea's Age-15 institutional effect ($+0.31$\,SD, $RV_{q=1} = 6.9\%$) flips negative ($-0.23$\,SD) under $1\times$ literary-capital confounding, consistent with heavy \emph{hagwon} tutoring \cite{byun2012revisiting}. Conversely, Japan's Age-15 effect ($+0.43$\,SD, $RV_{q=1} = 11.0\%$, $E = 2.31$) survives $1\times$ ($+0.27$\,SD) and $2\times$ ($+0.10$\,SD) confounding, and Young Adult gains remain positive even under $3\times$ literary-capital confounding for Japan ($+0.82 \to +0.55$\,SD, $RV_{q=1} = 27.5\%$, $E = 3.50$), Finland ($+0.64 \to +0.13$\,SD, $RV_{q=1} = 25.4\%$, $E = 2.77$), and Germany ($+0.47 \to +0.02$\,SD, $RV_{q=1} = 20.4\%$, $E = 2.34$).
+
+\paragraph{Pre- and Post-Pandemic Temporal Stability.}
+Across paired waves (Figure~\ref{fig:robustness}b), all 25 cells of $\hat{\mu}_{c\to c'}$ remain stable: TIMSS 2015 vs.\ 2019 attains $r = 0.989$ ($\rho = 0.990$, drift $0.048$\,SD); PISA 2018 vs.\ post-COVID PISA 2022 attains $r = 0.896$ ($\rho = 0.809$, drift $0.101$\,SD); and PIAAC Cycle 1 (2012) vs.\ Cycle 2 (2022--2023) attains $r = 0.812$ ($\rho = 0.836$, US-origin ranking $\rho = 0.90$), capturing Korea's narrowing adult advantage ($+0.45 \to +0.14$\,SD) alongside rising adult payoffs in Japan ($+0.73 \to +0.82$\,SD), Finland ($+0.51 \to +0.64$\,SD), and Germany ($+0.35 \to +0.47$\,SD).
+
+\section{Limitations and Ethical Considerations}
+\label{sec:limitations}
+
+\paragraph{Observational Identification, Ecological Fallacy, and Equilibrium Limits.}
+\textsc{EduStage-Bench} estimates distributional counterfactuals from observational cross-sections rather than randomized trials. Although nonparametric DML bounds confirm that adult gains in Japan, Finland, and Germany survive $3\times$ literary-capital confounding ($RV_{q=1} = 20.4\%$--$27.5\%$) while flagging adolescent shadow-tutoring sensitivity in South Korea ($RV_{q=1} = 6.9\%$), national schooling regimes interact with labor laws, teacher markets, and welfare systems that cannot be transplanted without general-equilibrium feedback. Counterfactuals $\hat{\mu}_{c \to c'}$ serve as partial-equilibrium benchmarks, and system rankings must never be misused to stereotype individuals (ecological fallacy).
+
+\paragraph{Cross-Assessment Scales and Governance.}
+Equal-senate percentile drift $\Delta P_{s \to t}$ measures relative positional mobility rather than vertical item-equated growth. All experiments use de-identified official PUFs under IEA/OECD terms; our repository distributes official downloaders, SHA-256 manifests, Croissant metadata, and code rather than raw agency archives.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textsc{EduStage-Bench} unifies $127{,}173$ respondents across six TIMSS, PISA, and PIAAC waves under exact Barnard-Rubin replicate inference, origin-anchored Sinkhorn Optimal Transport, shared-support Doubly-Robust policy transport, and Cluster-Honest Causal Forests, isolating Japan, Finland, and vocational-corner Germany on the 4D life-course Pareto frontier (\url{https://github.com/tejovardhan-makineni/edustage-bench}).
+
+\paragraph{Generative AI Usage Disclosure.}
+In accordance with ACM and SIGKDD 2027 policies, large language model (LLM) tools were used for code scaffolding, unit-test generation, figure layout tuning, and prose editing. All data-ingestion and causal-estimation pipelines were executed directly on official IEA and OECD public-use microdata, and every reported metric, empirical table, and bibliographic citation was independently audited and verified by the human authors, who bear full responsibility for the accuracy and integrity of this work.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\appendix
+
+\section{Reproducibility Artifact and Extended Ablations}
+\label{app:repro}
+
+\subsection{Clean-Clone One-Command Execution}
+The complete \textsc{EduStage-Bench} pipeline, pure-Python SPSS (\texttt{\$FL2}/\texttt{\$FL3}) and SAS (\texttt{.sas7bdat}) parsers, SHA-256 download manifest (\texttt{data/raw/\allowbreak download\_manifest.json}), MLCommons Croissant 1.0 descriptor (\texttt{croissant.json}), regression test suite, and LaTeX compiler execute end-to-end from a clean clone via \texttt{./reproduce.sh} under pinned dependencies (\texttt{requirements.txt}, MIT \texttt{LICENSE}). Setting \texttt{OMP\_NUM\_THREADS=1} eliminates OpenMP threadpool contention across nested cross-fitting loops, completing unit tests, six-wave harmonization, all-PV causal estimation, figure rendering, and PDF compilation reproducibly on a laptop CPU with $< 1.5$\,GB peak RAM.
+
+\subsection{Optimal Transport, Overlap-Trimmed DML, and Cohort/Domain Ablations}
+Table~\ref{tab:ot_ablation} compares Origin-Anchored Semi-Relaxed Sinkhorn ($\varepsilon = 0.05$, $\tau_{\text{KL}} = 0.50$) against Altschuler-rounded Balanced Sinkhorn ($\varepsilon \in \{0.02, 0.05, 0.10, 0.25\}$), Unweighted Sinkhorn, and Greedy 1-NN matching on the Secondary $\to$ Adult link, demonstrating machine-precision marginal conservation ($< 10^{-16}$) and a $48\%$ reduction in covariate mismatch ($0.108$ vs.\ $0.208$\,SD). Table~\ref{tab:dr_ablation} compares Doubly-Robust DML against Plug-in G-Computation, Hájek IPW, Parametric Linear Oaxaca-Blinder, and Crump $[0.10, 0.90]$ overlap-trimmed institutional contrasts across all three stages. Table~\ref{tab:cohort_domain} reports five-year PIAAC Cycle 2 birth-cohort trajectories and secondary cognitive domain (\text{Science} $\to$ \text{Reading} $\to$ \text{Literacy}) replication.
+
+\vspace{-2pt}
+\begin{table}[h!]
+  \caption{Pillar 1 Optimal Transport ablations on the Secondary (PISA 2022) $\to$ Young Adult (PIAAC Cycle 2) pseudo-cohort link averaged across all five countries.}
+  \label{tab:ot_ablation}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5.0pt}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Coupling Estimator} & $W_2^2$ \textbf{Cost} $\downarrow$ & \textbf{Source Marginal Err.} $\downarrow$ & \textbf{Covariate Mismatch} $\downarrow$ \\
+    \midrule
+    \textbf{Origin-Anchored Semi-Relaxed ($\varepsilon{=}0.05, \tau_{\mathrm{KL}}{=}0.50$, Main)} & \underline{$0.078$} & $1.80\times 10^{-17}$ & \underline{$0.108$\,SD} \\
+    Altschuler-Rounded Balanced Sinkhorn ($\varepsilon{=}0.02$) & $0.135$ & $3.61\times 10^{-17}$ & $0.210$\,SD \\
+    Altschuler-Rounded Balanced Sinkhorn ($\varepsilon{=}0.05$) & $0.154$ & $7.29\times 10^{-17}$ & $0.208$\,SD \\
+    Altschuler-Rounded Balanced Sinkhorn ($\varepsilon{=}0.10$) & $0.205$ & $6.38\times 10^{-17}$ & $0.220$\,SD \\
+    Altschuler-Rounded Balanced Sinkhorn ($\varepsilon{=}0.25$) & $0.448$ & $7.08\times 10^{-17}$ & $0.313$\,SD \\
+    Unweighted Sinkhorn ($\varepsilon{=}0.05$) & $0.221$ & \textbf{1.56}$\times 10^{-17}$ & $0.218$\,SD \\
+    Greedy 1-NN Matching & \textbf{0.002} & $8.32\times 10^{-2}$ & \textbf{0.032}\,SD \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\vspace{-8pt}
+\begin{table}[h!]
+  \caption{Pillar 2 counterfactual mean comparison ($\hat{\mu}_{\mathrm{USA}\to c'}$ in SD), Doubly-Robust institutional contrast $\widehat{\Delta}^{\mathrm{inst}}$ (with Crump $[0.10, 0.90]$ overlap-trimmed contrast in parentheses), and Kish Effective Sample Size (ESS) across all three stages.}
+  \label{tab:dr_ablation}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{llcccccc}
+    \toprule
+    \textbf{Stage / Wave} & \textbf{Pair} & \textbf{DR-DML} & \textbf{G-Comp} & \textbf{Hájek IPW} & \textbf{Linear Oaxaca} & $\widehat{\Delta}^{\mathrm{inst}}$ (\textbf{Trimmed}) & \textbf{Kish ESS} \\
+    \midrule
+    Primary: TIMSS 2019 & USA$\to$JPN & $+0.327$ & $+0.337$ & $+0.355$ & $+0.321$ & $+0.588$ ($+0.636$) & $0.21$ \\
+    Primary: TIMSS 2019 & USA$\to$KOR & $+0.231$ & $+0.242$ & $+0.209$ & $+0.263$ & $+0.492$ ($+0.471$) & $0.24$ \\
+    Primary: TIMSS 2019 & USA$\to$DEU & $-0.532$ & $-0.528$ & $-0.554$ & $-0.523$ & $-0.270$ ($-0.279$) & $0.61$ \\
+    Primary: TIMSS 2019 & USA$\to$FIN & $-0.470$ & $-0.467$ & $-0.459$ & $-0.458$ & $-0.209$ ($-0.216$) & $0.31$ \\
+    \midrule
+    Secondary: PISA 2022 & USA$\to$JPN & $+0.104$ & $+0.168$ & $+0.141$ & $+0.156$ & $+0.430$ ($+0.658$) & $0.12$ \\
+    Secondary: PISA 2022 & USA$\to$KOR & $-0.017$ & $-0.003$ & $+0.006$ & $-0.000$ & $+0.309$ ($+0.379$) & $0.06$ \\
+    Secondary: PISA 2022 & USA$\to$DEU & $-0.246$ & $-0.246$ & $-0.246$ & $-0.246$ & $+0.080$ ($+0.079$) & $0.55$ \\
+    Secondary: PISA 2022 & USA$\to$FIN & $-0.335$ & $-0.328$ & $-0.318$ & $-0.325$ & $-0.010$ ($-0.004$) & $0.57$ \\
+    \midrule
+    Adult: PIAAC Cycle 2 & USA$\to$JPN & $+0.313$ & $+0.271$ & $+0.342$ & $+0.285$ & $+0.822$ ($+0.754$) & $0.26$ \\
+    Adult: PIAAC Cycle 2 & USA$\to$KOR & $-0.368$ & $-0.347$ & $-0.379$ & $-0.367$ & $+0.141$ ($+0.200$) & $0.27$ \\
+    Adult: PIAAC Cycle 2 & USA$\to$DEU & $-0.041$ & $-0.045$ & $-0.054$ & $-0.040$ & $+0.468$ ($+0.468$) & $0.59$ \\
+    Adult: PIAAC Cycle 2 & USA$\to$FIN & $+0.129$ & $+0.128$ & $+0.129$ & $+0.173$ & $+0.638$ ($+0.638$) & $0.45$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\vspace{-8pt}
+\begin{table}[h!]
+  \caption{Five-year PIAAC Cycle 2 birth-cohort adult percentiles (SE) and secondary cognitive domain (\text{TIMSS Science} $\to$ \text{PISA Reading} $\to$ \text{PIAAC Literacy}) OT drift and Adult Literacy Doubly-Robust institutional effects from USA ($\pm$ 95\% CI).}
+  \label{tab:cohort_domain}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{lccccccc}
+    \toprule
+    \textbf{Sys.} & \textbf{16--19} & \textbf{20--24} & \textbf{25--29} & \textbf{G4 Sci.} & \textbf{15 Read.} & \textbf{Adult Lit.\ ($\Delta_{1\to 3}$)} & \textbf{Adult Lit.\ DR} \\
+    \midrule
+    USA & $28.6\,(1.7)$ & $37.0\,(1.8)$ & $39.0\,(1.9)$ & $46.1$ & $51.2$ & $38.1\,(-8.0\text{\,pp}, \text{SE } 1.2)$ & $0.00$ (Origin Ref.) \\
+    JPN & $54.9\,(1.5)$ & $61.8\,(1.6)$ & $58.2\,(1.5)$ & $54.5$ & $52.6$ & $57.4\,(+2.9\text{\,pp}, \text{SE } 1.2)$ & $+0.56{\pm}0.15$ ($2.6\text{e-}8$) \\
+    KOR & $44.0\,(2.1)$ & $43.4\,(1.6)$ & $46.3\,(1.6)$ & $63.1$ & $55.5$ & $42.9\,(-20.1\text{\,pp}, \text{SE } 1.2)$ & $-0.10{\pm}0.15$ ($0.21$) \\
+    DEU & $43.9\,(1.5)$ & $51.5\,(1.6)$ & $52.5\,(1.6)$ & $38.2$ & $44.1$ & $47.2\,(+9.0\text{\,pp}, \text{SE } 1.1)$ & $+0.24{\pm}0.09$ ($3.2\text{e-}5$) \\
+    FIN & $53.8\,(1.8)$ & $59.6\,(1.9)$ & $65.6\,(1.6)$ & $48.2$ & $46.3$ & $62.4\,(+14.3\text{\,pp}, \text{SE } 1.3)$ & $+0.54{\pm}0.13$ ($4.1\text{e-}9$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

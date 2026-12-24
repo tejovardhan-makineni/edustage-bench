@@ -1,0 +1,16 @@
+# Prevent redistribution of official IEA TIMSS and OECD PISA/PIAAC microdata archives
+data/raw/*.parquet
+data/raw/*.zip
+data/raw/*_parts/
+data/harmonized/*.parquet
+
+# Python & OS caches and LaTeX intermediate build artifacts
+__pycache__/
+*.pyc
+.DS_Store
+*/.DS_Store
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

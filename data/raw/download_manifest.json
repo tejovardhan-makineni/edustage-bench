@@ -1,0 +1,487 @@
+{
+  "fetched_at": "2026-12-12T06:45:54Z",
+  "timss": {
+    "timss2015": [
+      {
+        "entry": "ACGDEUM6.sav",
+        "country": "DEU",
+        "kind": "acg",
+        "format": "spss_sav",
+        "rows": 204,
+        "cols": 111,
+        "crc32": "0xca7bdabb",
+        "sha256": "24da0e65734ce2d50bd59a8b0221908dba5532d5d24c74d1c9a3997b5506a9e0",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt1.zip"
+      },
+      {
+        "entry": "ASGDEUM6.sav",
+        "country": "DEU",
+        "kind": "asg",
+        "format": "spss_sav",
+        "rows": 3948,
+        "cols": 219,
+        "crc32": "0xcd816a75",
+        "sha256": "327489dc869bb23e3c001fa6d1d7fd2d873c7f3f16f025012f4056e3f83920fe",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt1.zip"
+      },
+      {
+        "entry": "ASHDEUM6.sav",
+        "country": "DEU",
+        "kind": "ash",
+        "format": "spss_sav",
+        "rows": 3948,
+        "cols": 129,
+        "crc32": "0x94afd113",
+        "sha256": "559c0800135b25c66f6c5f8e6db8dc4662946e6db407e99731078eefd0ae3ca4",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt1.zip"
+      },
+      {
+        "entry": "ACGFINM6.sav",
+        "country": "FIN",
+        "kind": "acg",
+        "format": "spss_sav",
+        "rows": 158,
+        "cols": 111,
+        "crc32": "0xb8388b50",
+        "sha256": "ede0be8f0d12fc16503e607de4aba1303ef684e97f3fa0d914f16a7203b971ef",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ACGJPNM6.sav",
+        "country": "JPN",
+        "kind": "acg",
+        "format": "spss_sav",
+        "rows": 148,
+        "cols": 111,
+        "crc32": "0xc55f18b4",
+        "sha256": "63f0fc6389755df4e59c6027e531bbd46bf9ca79a9900d923d48a049f44776d3",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ACGKORM6.sav",
+        "country": "KOR",
+        "kind": "acg",
+        "format": "spss_sav",
+        "rows": 149,
+        "cols": 111,
+        "crc32": "0xc43d7057",
+        "sha256": "2af98c400a133ba25f7c48168cac2c012a03863d025d2777596c74b84c91a31f",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ASGFINM6.sav",
+        "country": "FIN",
+        "kind": "asg",
+        "format": "spss_sav",
+        "rows": 5015,
+        "cols": 219,
+        "crc32": "0xa0e0c3aa",
+        "sha256": "09bdd775d8fbedeec6c6127aa44c7d150094e305b89811e8b9faff880605afc3",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ASGJPNM6.sav",
+        "country": "JPN",
+        "kind": "asg",
+        "format": "spss_sav",
+        "rows": 4383,
+        "cols": 219,
+        "crc32": "0x1781d8eb",
+        "sha256": "20895f97937bcd7cd022decad5112f52d592d5ad67eefcd7a0f4ed17a7b75b3d",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ASGKORM6.sav",
+        "country": "KOR",
+        "kind": "asg",
+        "format": "spss_sav",
+        "rows": 4669,
+        "cols": 219,
+        "crc32": "0x09b2fe9f",
+        "sha256": "2e21ef59b6ed3c15dc8260c2d359cbac043b4f590bc738d650a2cf384e781ec6",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ASHFINM6.sav",
+        "country": "FIN",
+        "kind": "ash",
+        "format": "spss_sav",
+        "rows": 5015,
+        "cols": 129,
+        "crc32": "0x8035ce7f",
+        "sha256": "2cc4b2a7a81345686f1dedb2cfa00569ea4c62267ad3a2d71dd79d545ba58721",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ASHJPNM6.sav",
+        "country": "JPN",
+        "kind": "ash",
+        "format": "spss_sav",
+        "rows": 4383,
+        "cols": 129,
+        "crc32": "0x67ef9d54",
+        "sha256": "f273095df230a062767f6252f9f582bed9e9e652b1a706dcf1191eb40e3e15f1",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ASHKORM6.sav",
+        "country": "KOR",
+        "kind": "ash",
+        "format": "spss_sav",
+        "rows": 4669,
+        "cols": 129,
+        "crc32": "0x9b443edc",
+        "sha256": "f10fb65284b5c27963fa75f1b51fdb5f160352e446a7e3bdf6c713395cc03b0d",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt2.zip"
+      },
+      {
+        "entry": "ACGUSAM6.sav",
+        "country": "USA",
+        "kind": "acg",
+        "format": "spss_sav",
+        "rows": 250,
+        "cols": 111,
+        "crc32": "0x83be6e17",
+        "sha256": "5176e5bf739c4662f86e2c661e74ba97397bab6293186be9779de5f818e5bf8e",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt3.zip"
+      },
+      {
+        "entry": "ASGUSAM6.sav",
+        "country": "USA",
+        "kind": "asg",
+        "format": "spss_sav",
+        "rows": 10029,
+        "cols": 219,
+        "crc32": "0x3d494985",
+        "sha256": "5947fc1747c6f508b06dcc4268a75e555e3309303d50f9b067e2d6be6da64344",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt3.zip"
+      },
+      {
+        "entry": "ASHUSAM6.sav",
+        "country": "USA",
+        "kind": "ash",
+        "format": "spss_sav",
+        "rows": 10029,
+        "cols": 129,
+        "crc32": "0x804606bd",
+        "sha256": "04ceb70de45de5fea36ce620d9f5a40846b50152b2d3a61eaa87b8da54bda1a3",
+        "source_url": "https://timssandpirls.bc.edu/timss2015/international-database/downloads/T15_G4_SPSSData_pt3.zip"
+      }
+    ],
+    "timss2019": [
+      {
+        "entry": "acgdeum7.sas7bdat",
+        "country": "DEU",
+        "kind": "acg",
+        "format": "sas7bdat",
+        "rows": 203,
+        "cols": 104,
+        "crc32": "0xb343bf8f",
+        "sha256": "08c90181896b1e0ee380bf6c834fc2404cd317ab9662efeeff01d1b24feba3b1",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "acgfinm7.sas7bdat",
+        "country": "FIN",
+        "kind": "acg",
+        "format": "sas7bdat",
+        "rows": 158,
+        "cols": 104,
+        "crc32": "0xe371bbfa",
+        "sha256": "a9857038ef0570496056ae9bc1e7bd4be8fdab49ee0820afe5dcef4ff9cf2132",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "acgjpnm7.sas7bdat",
+        "country": "JPN",
+        "kind": "acg",
+        "format": "sas7bdat",
+        "rows": 147,
+        "cols": 104,
+        "crc32": "0x1fc15e40",
+        "sha256": "9342b03d4d8958784e17cd2eb9bdaef72a4d5e37e2835369bd2f23fabd8d84ff",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "acgkorm7.sas7bdat",
+        "country": "KOR",
+        "kind": "acg",
+        "format": "sas7bdat",
+        "rows": 151,
+        "cols": 104,
+        "crc32": "0xe8fdfe0f",
+        "sha256": "0d2386d47abbb4b415f5e950297e9e95d73affd972039a4da17d312c28a91285",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "acgusam7.sas7bdat",
+        "country": "USA",
+        "kind": "acg",
+        "format": "sas7bdat",
+        "rows": 287,
+        "cols": 104,
+        "crc32": "0x3c939e9b",
+        "sha256": "318f26f09869592ed267d9c98e833236c6dad0f2285b22197dca68abcd5d407f",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "asgdeum7.sas7bdat",
+        "country": "DEU",
+        "kind": "asg",
+        "format": "sas7bdat",
+        "rows": 3437,
+        "cols": 246,
+        "crc32": "0xb4798fdc",
+        "sha256": "3f342a2f8afff50b4376f8ecce2bfcf7e5c57f0e320fa2c5bbb35ad0ae067e84",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "asgfinm7.sas7bdat",
+        "country": "FIN",
+        "kind": "asg",
+        "format": "sas7bdat",
+        "rows": 4730,
+        "cols": 246,
+        "crc32": "0xb406b9da",
+        "sha256": "3c6dd90a68e061c837fbe09fe5ef1ea29ad13dd1132ca6fb6976007dce43a5ee",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "asgjpnm7.sas7bdat",
+        "country": "JPN",
+        "kind": "asg",
+        "format": "sas7bdat",
+        "rows": 4196,
+        "cols": 246,
+        "crc32": "0xe6f1a56f",
+        "sha256": "ee4d1e37b5dc758a7686a6d49c71242359b45eb2912d4e35b323d5e5e42658f2",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "asgkorm7.sas7bdat",
+        "country": "KOR",
+        "kind": "asg",
+        "format": "sas7bdat",
+        "rows": 3893,
+        "cols": 246,
+        "crc32": "0xc6edac17",
+        "sha256": "e793d9aa1e1e47f39dfb91291456879c77bba1926ca8a2c31a58df44fc6a6b32",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "asgusam7.sas7bdat",
+        "country": "USA",
+        "kind": "asg",
+        "format": "sas7bdat",
+        "rows": 8776,
+        "cols": 246,
+        "crc32": "0xd81b9176",
+        "sha256": "594c935a91a204e08ee2c8fddbb9203b49bb471452508476b6e067ae835272cd",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "ashdeum7.sas7bdat",
+        "country": "DEU",
+        "kind": "ash",
+        "format": "sas7bdat",
+        "rows": 3437,
+        "cols": 111,
+        "crc32": "0xeab963cf",
+        "sha256": "4a01bc6a8f310da7db5b2166f06194b2d60bc0a2d5a40ccaf0c36da37fa226d6",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "ashfinm7.sas7bdat",
+        "country": "FIN",
+        "kind": "ash",
+        "format": "sas7bdat",
+        "rows": 4730,
+        "cols": 111,
+        "crc32": "0x1e80a437",
+        "sha256": "965917656ced2196490ba62af1ca0b57033f96496c59e9a833df4e96dda05c09",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "ashjpnm7.sas7bdat",
+        "country": "JPN",
+        "kind": "ash",
+        "format": "sas7bdat",
+        "rows": 4196,
+        "cols": 111,
+        "crc32": "0xb396856a",
+        "sha256": "40dd716ae88a4249beaedee1a33b3eba4e711ec1654b17ac8501b0a3230c34d2",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "ashkorm7.sas7bdat",
+        "country": "KOR",
+        "kind": "ash",
+        "format": "sas7bdat",
+        "rows": 3893,
+        "cols": 111,
+        "crc32": "0xbc945e62",
+        "sha256": "b78f905236cc3e08bf7bc9d7a4f26ddcff73a3c17269a1a8d47e83707128b5eb",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      },
+      {
+        "entry": "ashusam7.sas7bdat",
+        "country": "USA",
+        "kind": "ash",
+        "format": "sas7bdat",
+        "rows": 8776,
+        "cols": 111,
+        "crc32": "0xa1084d3a",
+        "sha256": "2a2c8bcc1bd03669c5e0bd7511acaef45f4294060e884a2e0e97cbb0440c77ff",
+        "source_url": "https://timss2019.org/international-database/downloads/T19_G4_SAS%20Data.zip"
+      }
+    ]
+  },
+  "piaac": {
+    "piaac_cy1": [
+      {
+        "country": "DEU",
+        "url": "https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgdeup1.csv",
+        "download_bytes": 19687071,
+        "sha256": "59bee8395e5fa069f10fb78a7a20890500fffacb54c3908933ca450c2cb4fde5",
+        "rows": 5465,
+        "cols": 1329
+      },
+      {
+        "country": "FIN",
+        "url": "https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgfinp1.csv",
+        "download_bytes": 19421088,
+        "sha256": "1a2e29b25c43cc7c4b88ba4477f34df494d6bb5bc0ffb81a50ed52fc64ca67e2",
+        "rows": 5464,
+        "cols": 1329
+      },
+      {
+        "country": "JPN",
+        "url": "https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgjpnp1.csv",
+        "download_bytes": 18902047,
+        "sha256": "780629aa8ba3bb868c85e9e8a73cf5f33f2be4daa49e325cd3b7028c6f9cefb2",
+        "rows": 5278,
+        "cols": 1329
+      },
+      {
+        "country": "KOR",
+        "url": "https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgkorp1.csv",
+        "download_bytes": 23941805,
+        "sha256": "716d458db089c484c10534f655b49a2243e8e17469514b465831058dfe90a210",
+        "rows": 6667,
+        "cols": 1329
+      },
+      {
+        "country": "USA",
+        "url": "https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgusap1_2012.csv",
+        "download_bytes": 18029329,
+        "sha256": "c7ae6987755fd21ea52b9205e271ca5f64fd4db32fbb79bb52630afdc6be94d7",
+        "rows": 5010,
+        "cols": 1329
+      }
+    ],
+    "piaac_cy2": [
+      {
+        "country": "DEU",
+        "url": "https://webfs.oecd.org/piaac/cy2-puf-data/CSV/prgdeup2.csv",
+        "download_bytes": 46725221,
+        "sha256": "b667ecff0252e6e4ab281b04da763ee8678748d9a3eb1a18211fcbc12161b1b4",
+        "rows": 4793,
+        "cols": 2484
+      },
+      {
+        "country": "FIN",
+        "url": "https://webfs.oecd.org/piaac/cy2-puf-data/CSV/prgfinp2.csv",
+        "download_bytes": 37341788,
+        "sha256": "e78d3cb6fc542840fd63286bc526d0f339bf510e3609c9a881798682ed3f334c",
+        "rows": 4061,
+        "cols": 2484
+      },
+      {
+        "country": "JPN",
+        "url": "https://webfs.oecd.org/piaac/cy2-puf-data/CSV/prgjpnp2.csv",
+        "download_bytes": 47787872,
+        "sha256": "498bd1372de027006a424f26d9a1209a5c4437bb978144f7b9e8c0228e91729b",
+        "rows": 5165,
+        "cols": 2484
+      },
+      {
+        "country": "KOR",
+        "url": "https://webfs.oecd.org/piaac/cy2-puf-data/CSV/prgkorp2_csv.zip",
+        "download_bytes": 12908456,
+        "sha256": "b34d989db8232cb8a271e50ce51241533d19793e96651b47c7bcb14e896b2e6e",
+        "rows": 6198,
+        "cols": 2484
+      },
+      {
+        "country": "USA",
+        "url": "https://webfs.oecd.org/piaac/cy2-puf-data/CSV/prgusap2.csv",
+        "download_bytes": 35241173,
+        "sha256": "f20a4677d9c4b03638f77e61bdf307fc282561bd129334ccf2179ef2b960641e",
+        "rows": 3765,
+        "cols": 2484
+      }
+    ]
+  },
+  "pisa": {
+    "pisa2018_stu": {
+      "url": "https://webfs.oecd.org/pisa2018/SAS_STU_QQQ.zip",
+      "bytes": 611425317,
+      "sha256": "48068d16420296e0c5f096f1e5d5598e2238b03676346a72feeaf5eb4eae9356",
+      "elapsed_sec": 1096.54,
+      "sas_table": "cy07_msu_stu_qqq.sas7bdat",
+      "global_rows_scanned": 612004,
+      "subset_rows": 28697,
+      "subset_cols": 1120,
+      "country_counts": {
+        "KOR": 6650,
+        "JPN": 6109,
+        "FIN": 5649,
+        "DEU": 5451,
+        "USA": 4838
+      }
+    },
+    "pisa2022_stu": {
+      "url": "https://webfs.oecd.org/pisa2022/STU_QQQ_SAS.zip",
+      "bytes": 773382315,
+      "sha256": "b33a04d3fb11fe9f0b4107dba43a8868450446c7a93b82bd319ad67cc193e878",
+      "elapsed_sec": 1714.0,
+      "sas_table": "CY08MSP_STU_QQQ.SAS7BDAT",
+      "global_rows_scanned": 613744,
+      "subset_rows": 33121,
+      "subset_cols": 1279,
+      "country_counts": {
+        "FIN": 10239,
+        "KOR": 6454,
+        "DEU": 6116,
+        "JPN": 5760,
+        "USA": 4552
+      }
+    }
+  },
+  "pisa2018_sch": {
+    "file": "pisa2018_sch_5cnt.parquet",
+    "rows": 972,
+    "cols": 199,
+    "sha256_parquet": "ba8ee669f3af3c0aec483d50a472fa140c7cf4de0cb673f9f537233f95f40b67",
+    "countries": {
+      "DEU": 223,
+      "FIN": 214,
+      "KOR": 188,
+      "JPN": 183,
+      "USA": 164
+    }
+  },
+  "pisa2022_sch": {
+    "file": "pisa2022_sch_5cnt.parquet",
+    "rows": 1020,
+    "cols": 432,
+    "sha256_parquet": "866b7764f2bc4e7fa7b898cf884907ec66bcdd73e8d2e104fb7c7061a8c1fb0c",
+    "countries": {
+      "DEU": 257,
+      "FIN": 241,
+      "KOR": 186,
+      "JPN": 182,
+      "USA": 154
+    }
+  }
+}
