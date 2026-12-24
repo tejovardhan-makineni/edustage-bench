@@ -15,6 +15,7 @@
   "creditText": "Software, harmonization scripts, causal ML estimators, and Croissant metadata are licensed under the MIT License. Underlying survey microdata remain subject to official IEA TIMSS Public-Use File (PUF) terms (TIMSS & PIRLS International Study Center, Boston College) and OECD PISA/PIAAC Public-Use Data Terms and Conditions (https://www.oecd.org/termsandconditions/); raw and harmonized microdata are not redistributed in Git and are deterministically materialized locally via src/data/download_microdata.py and src/data/harmonize.py.",
   "usageInfo": "https://www.oecd.org/termsandconditions/",
   "url": "https://github.com/tejovardhan-makineni/edustage-bench",
+  "sameAs": "https://doi.org/10.5281/zenodo.25616282",
   "keywords": [
     "educational data mining",
     "complex survey microdata",

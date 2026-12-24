@@ -1,5 +1,7 @@
 # EduStage-Bench: Cross-National Educational Trajectories via Survey-Weighted Optimal Transport and Counterfactual Machine Learning
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25616282.svg)](https://doi.org/10.5281/zenodo.25616282)
+
 **Target Venue**: ACM SIGKDD 2027 — Datasets and Benchmarks (D&B) Track (Second / January 2027 Cycle, **Single-Blind** Submission, `\documentclass[sigconf]{acmart}`)
 
 `EduStage-Bench` is an open-source multi-stage educational microdata harmonization benchmark and survey-weighted causal machine learning suite spanning **127,173 respondents across six international public-use microdata waves** and **five archetypal national education systems** (**United States [`USA`], Japan [`JPN`], South Korea [`KOR`], Germany [`DEU`], and Finland [`FIN`]**; extensible via `--countries`):

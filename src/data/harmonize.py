@@ -947,6 +947,7 @@ def update_croissant_metadata(out_dir: Path, croissant_path: Path) -> None:
         ),
         "usageInfo": "https://www.oecd.org/termsandconditions/",
         "url": "https://github.com/tejovardhan-makineni/edustage-bench",
+        "sameAs": "https://doi.org/10.5281/zenodo.25616282",
         "keywords": [
             "educational data mining",
             "complex survey microdata",

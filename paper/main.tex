@@ -107,7 +107,7 @@
 \ccsdesc[300]{Information systems~Data cleaning}
 
 \begin{abstract}
-Evaluating how national education systems build, equalize, and retain human capital from childhood into young adulthood faces two structural obstacles: family socioeconomic backgrounds differ widely across countries, and international assessments sample disjoint cross-sections rather than tracking the same individuals over time. Existing machine learning studies compound these biases by pre-averaging latent test-score draws (Plausible Values) and discarding school-cluster replicate weights, artificially shrinking error bars and distorting national estimates. We introduce \textsc{EduStage-Bench}, an open benchmark and three-pillar causal machine learning suite covering $127{,}173$ respondents across six waves (two per stage): Primary (IEA TIMSS 2015/2019, Grade 4), Secondary (OECD PISA 2018/2022, Age 15), and Young Adulthood (OECD PIAAC Cycles 1/2, Ages 16--29) in the United States, Japan, South Korea, Germany, and Finland. Our audit shows that pre-averaging Plausible Values understates true replicate standard errors by $1.25\times$ to $2.65\times$ (up to $3.05\times$ in PISA), inflating $5\%$ false-positive rates up to $46\%$. First, origin-anchored Optimal Transport aligns fixed childhood-background distributions across stages, exposing sharp life-course reversals. South Korea leads Grade 4 mathematics ($68.3\text{rd}$ percentile) but drops $23.7$ percentile points by young adulthood ($44.6\text{th}$), whereas late-starting Finland gains $19.2$ points ($59.9\text{th}$), with disadvantaged bottom-quartile Finnish youth ($50.9\text{th}$) surpassing affluent top-quartile US young adults ($46.6\text{th}$). Second, school-clustered Doubly-Robust Machine Learning separates schooling effects from family background in a $5\times 5$ counterfactual policy matrix. Educating US students under Japan's, Finland's, or Germany's system raises adult numeracy by $+0.82$, $+0.64$, and $+0.47$\,SD, whereas South Korea's adolescent edge fades ($+0.14$\,SD). Third, going beyond mean scores, Cluster-Honest Causal Forests and omitted-confounder sensitivity bounds show that these adult gains lift low- and high-income youth alike and survive unobserved tutoring confounders. Across four-dimensional trade-offs in mastery, mobility, study-time efficiency, and workforce outcomes, Japan, Finland, and Germany define the Pareto frontier. Code and Croissant metadata: \url{https://github.com/tejovardhan-makineni/edustage-bench}.
+Evaluating how national education systems build, equalize, and retain human capital from childhood into young adulthood faces two structural obstacles: family socioeconomic backgrounds differ widely across countries, and international assessments sample disjoint cross-sections rather than tracking the same individuals over time. Existing machine learning studies compound these biases by pre-averaging latent test-score draws (Plausible Values) and discarding school-cluster replicate weights, artificially shrinking error bars and distorting national estimates. We introduce \textsc{EduStage-Bench}, an open benchmark and three-pillar causal machine learning suite covering $127{,}173$ respondents across six waves (two per stage): Primary (IEA TIMSS 2015/2019, Grade 4), Secondary (OECD PISA 2018/2022, Age 15), and Young Adulthood (OECD PIAAC Cycles 1/2, Ages 16--29) in the United States, Japan, South Korea, Germany, and Finland. Our audit shows that pre-averaging Plausible Values understates true replicate standard errors by $1.25\times$ to $2.65\times$ (up to $3.05\times$ in PISA), inflating $5\%$ false-positive rates up to $46\%$. First, origin-anchored Optimal Transport aligns fixed childhood-background distributions across stages, exposing sharp life-course reversals. South Korea leads Grade 4 mathematics ($68.3\text{rd}$ percentile) but drops $23.7$ percentile points by young adulthood ($44.6\text{th}$), whereas late-starting Finland gains $19.2$ points ($59.9\text{th}$), with disadvantaged bottom-quartile Finnish youth ($50.9\text{th}$) surpassing affluent top-quartile US young adults ($46.6\text{th}$). Second, school-clustered Doubly-Robust Machine Learning separates schooling effects from family background in a $5\times 5$ counterfactual policy matrix. Educating US students under Japan's, Finland's, or Germany's system raises adult numeracy by $+0.82$, $+0.64$, and $+0.47$\,SD, whereas South Korea's adolescent edge fades ($+0.14$\,SD). Third, going beyond mean scores, Cluster-Honest Causal Forests and omitted-confounder sensitivity bounds show that these adult gains lift low- and high-income youth alike and survive unobserved tutoring confounders. Across four-dimensional trade-offs in mastery, mobility, study-time efficiency, and workforce outcomes, Japan, Finland, and Germany define the Pareto frontier. Code and Croissant metadata: \url{https://github.com/tejovardhan-makineni/edustage-bench} (DOI: \href{https://doi.org/10.5281/zenodo.25616282}{10.5281/zenodo.25616282}).
 \end{abstract}
 
 \keywords{Educational Data Mining, Counterfactual Machine Learning, Optimal Transport, Double Machine Learning, Complex Survey Microdata}
@@ -126,9 +126,11 @@ Comparative evaluations of national school systems guide curriculum reforms, tra
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.80\textwidth]{figures/fig1_ot_trajectories.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/fig1_ot_trajectories.pdf}
+  \vspace{-4pt}
   \caption{Origin-Anchored Semi-Relaxed Sinkhorn Optimal Transport ($\varepsilon=0.05$, $\tau_{\mathrm{KL}}=0.50$) pseudo-cohort trajectories across Primary (TIMSS 2015 Grade 4), Secondary (PISA 2022 Age 15), and Young Adulthood (PIAAC Cycle 2, Ages 16--29) with Barnard-Rubin 95\% CIs. (a) Overall pooled percentiles: South Korea drops $-23.7 \pm 2.6$\,pp, whereas Finland gains $+19.2 \pm 2.4$\,pp and Germany gains $+14.3 \pm 2.2$\,pp. (b) Bottom-quartile Finnish youth ($Q_1$, solid green, $50.9\text{th}$) surpass top-quartile US young adults ($Q_4$, dotted vermilion, $46.6\text{th}$). (c) Stage-to-stage gain and leakage ($\Delta P_{1\to 2}$, $\Delta P_{2\to 3}$).}
   \label{fig:ot_trajectories}
+  \vspace{-3pt}
 \end{figure*}
 
 Prior cross-national life-course studies aggregate surveys into country-cohort cell means and fit linear regressions \cite{hanushek2006does,gustafsson2016lasting,dammrich2018dynamics,green2016effects,green2024effects}, discarding individual distributions and nonlinear interactions between family disadvantage and school tracking. Meanwhile, tabular ML benchmarks rely heavily on US Census extracts \cite{ding2021retiring,grinsztajn2022tree,hollmann2025accurate} and lack multi-agency complex-survey benchmarks with Plausible Values and replicate weights. We introduce \textsc{EduStage-Bench}, an open-source multi-stage educational microdata benchmark and survey-weighted causal ML suite covering $N = 127{,}173$ harmonized respondents across six waves (TIMSS 2015/2019, PISA 2018/2022, PIAAC Cycle 1/2) in five archetypal regimes: \textbf{United States} (decentralized market model), \textbf{Japan} and \textbf{South Korea} (East Asian standardized high-stakes systems), \textbf{Germany} (early age-10 tracking with dual vocational apprenticeships), and \textbf{Finland} (late-entry Nordic comprehensive equity model). As previewed in Figure~\ref{fig:ot_trajectories}, \textsc{EduStage-Bench} contributes:
@@ -203,9 +205,11 @@ For any scalar target $\theta$, we never average PVs prior to estimation. For ea
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.80\textwidth]{figures/fig2_counterfactual_heatmap.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/fig2_counterfactual_heatmap.pdf}
+  \vspace{-4pt}
   \caption{Doubly-Robust $5\times 5$ Counterfactual Policy Transport matrices $\hat{\mu}_{c \to c'}$ (equal-senate SD units; bracketed diagonals denote factual means) across (a) Primary (TIMSS 2019), (b) Secondary (PISA 2022), and (c) Young Adulthood (PIAAC Cycle 2), with (d) ML Oaxaca-Blinder decomposition of US bilateral gaps into institutional regime effects and family-SES endowments (95\% CIs).}
   \label{fig:counterfactual}
+  \vspace{-3pt}
 \end{figure*}
 
 \begin{table*}[t]
@@ -267,9 +271,11 @@ alongside Crump-Imbens $\hat{e}_c(X) \in [0.10, 0.90]$ overlap-trimmed contrasts
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.80\textwidth]{figures/fig3_pareto_frontier.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/fig3_pareto_frontier.pdf}
+  \vspace{-4pt}
   \caption{Multi-objective equity and Pareto frontier evaluation. (a) Cluster-Honest Causal Forest CATE curves $\hat{\tau}_{\mathrm{USA}\to c'}(s)$ (Barnard-Rubin replicate 95\% CIs across all PVs) over US origin SES percentiles at Age 15 (solid) and Young Adulthood (dashed). (b) Normalized 4D trade-off polygons across all five countries. (c) Dirichlet preference-simplex win shares across $10{,}000$ draws with 95\% replicate CIs (asterisks mark Pareto-undominated regimes: \texttt{JPN}, \texttt{FIN}, and \texttt{DEU}).}
   \label{fig:pareto}
+  \vspace{-3pt}
 \end{figure*}
 
 \begin{table*}[t]
@@ -337,9 +343,11 @@ Figure~\ref{fig:ot_trajectories} plots Origin-Anchored Semi-Relaxed Sinkhorn tra
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.80\textwidth]{figures/fig4_sensitivity_temporal.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/fig4_sensitivity_temporal.pdf}
+  \vspace{-4pt}
   \caption{Observational robustness and cross-wave stability. (a) Chernozhukov et al.\ \cite{chernozhukov2024long} nonparametric DML Riesz-representer worst-case regime effects under omitted confounders benchmarked at $1\times\text{--}3\times$ non-collinear childhood home literary capital ($RV_{q=1}$). (b) Cross-wave $5\times 5$ counterfactual matrix concordance across pre- and post-pandemic cycles.}
   \label{fig:robustness}
+  \vspace{-3pt}
 \end{figure*}
 
 Figure~\ref{fig:counterfactual} and Table~\ref{tab:counterfactual} report the $5\times 5$ Doubly-Robust counterfactual matrices and Oaxaca-Blinder decompositions:
@@ -380,7 +388,7 @@ Equal-senate percentile drift $\Delta P_{s \to t}$ measures relative positional 
 \section{Conclusion}
 \label{sec:conclusion}
 
-\textsc{EduStage-Bench} unifies $127{,}173$ respondents across six TIMSS, PISA, and PIAAC waves under exact Barnard-Rubin replicate inference, origin-anchored Sinkhorn Optimal Transport, shared-support Doubly-Robust policy transport, and Cluster-Honest Causal Forests, isolating Japan, Finland, and vocational-corner Germany on the 4D life-course Pareto frontier (\url{https://github.com/tejovardhan-makineni/edustage-bench}).
+\textsc{EduStage-Bench} unifies $127{,}173$ respondents across six TIMSS, PISA, and PIAAC waves under exact Barnard-Rubin replicate inference, origin-anchored Sinkhorn Optimal Transport, shared-support Doubly-Robust policy transport, and Cluster-Honest Causal Forests, isolating Japan, Finland, and vocational-corner Germany on the 4D life-course Pareto frontier (\url{https://github.com/tejovardhan-makineni/edustage-bench}; DOI: \href{https://doi.org/10.5281/zenodo.25616282}{10.5281/zenodo.25616282}).
 
 \paragraph{Generative AI Usage Disclosure.}
 In accordance with ACM and SIGKDD 2027 policies, large language model (LLM) tools were used for code scaffolding, unit-test generation, figure layout tuning, and prose editing. All data-ingestion and causal-estimation pipelines were executed directly on official IEA and OECD public-use microdata, and every reported metric, empirical table, and bibliographic citation was independently audited and verified by the human authors, who bear full responsibility for the accuracy and integrity of this work.
@@ -458,7 +466,7 @@ Table~\ref{tab:ot_ablation} compares Origin-Anchored Semi-Relaxed Sinkhorn ($\va
   \label{tab:cohort_domain}
   \centering
   \footnotesize
-  \setlength{\tabcolsep}{4.0pt}
+  \setlength{\tabcolsep}{3.3pt}
   \begin{tabular}{lccccccc}
     \toprule
     \textbf{Sys.} & \textbf{16--19} & \textbf{20--24} & \textbf{25--29} & \textbf{G4 Sci.} & \textbf{15 Read.} & \textbf{Adult Lit.\ ($\Delta_{1\to 3}$)} & \textbf{Adult Lit.\ DR} \\
